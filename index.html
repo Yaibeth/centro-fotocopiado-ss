@@ -1,421 +1,724 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora - Centro Fotocopiado SS</title>
-    
-    <!-- Carga de Tailwind CSS para los estilos -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Fuentes de Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
-    
-    <!-- CARGA SEGURA DE REACT (Esto soluciona la pantalla blanca en Netlify) -->
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    
-    <!-- Carga de Iconos -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro Fotocopiado SS · Productos y Servicios</title>
+<link rel="icon" href="" type="image/webp">
+<link rel="apple-touch-icon" href="">
+<meta name="description" content="Impresiones, fotocopias, trámites, diseño, soporte técnico y papelería. Precios en dólares y bolívares a tasa del día.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#1d4ed8; --azul-2:#2563eb; --azul-claro:#eff4ff;
+    --tinta:#0f172a; --gris:#64748b; --linea:#e2e8f0; --fondo:#f6f8fc;
+    --verde:#16a34a; --amarillo:#f59e0b; --radio:18px;
+    --sombra:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--fondo);color:var(--tinta);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .contenedor{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Barra superior ---------- */
+  .barra{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+  .barra .contenedor{display:flex;align-items:center;gap:16px;height:68px}
+  .marca{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .marca .logo{width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid var(--linea);padding:3px;object-fit:contain}
+  .logo-hero{width:84px;height:84px;border-radius:20px;background:#fff;padding:8px;object-fit:contain;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:18px}
+  .marca small{display:block;font-weight:500;font-size:11px;color:var(--gris);letter-spacing:.02em}
+  .buscador{flex:1 1 300px;max-width:460px;position:relative}
+  .buscador input{width:100%;height:42px;border:1px solid var(--linea);border-radius:999px;padding:0 16px 0 42px;font:inherit;font-size:14px;background:#fff;outline:none;transition:border .2s,box-shadow .2s}
+  .buscador input:focus{border-color:var(--azul-2);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+  .buscador svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--gris)}
+  .btn-carrito{position:relative;width:44px;height:44px;border-radius:12px;background:var(--tinta);color:#fff;display:grid;place-items:center;flex-shrink:0}
+  .btn-carrito .burbuja{position:absolute;top:-6px;right:-6px;background:var(--amarillo);color:var(--tinta);font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+  .btn-carrito .burbuja:empty{display:none}
+
+  /* ---------- Portada ---------- */
+  .portada{padding:36px 0 8px}
+  .hero{position:relative;overflow:hidden;min-width:0;border-radius:28px;background:linear-gradient(120deg,#0b1f5c 0%,var(--azul) 55%,#3b82f6 100%);color:#fff;padding:48px 44px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
+  .etiqueta{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.035em;margin:16px 0 12px;font-weight:800}
+  .hero p{color:#dbe6ff;max-width:480px;line-height:1.6}
+  .hero .acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .15s,box-shadow .2s}
+  .btn:active{transform:scale(.97)}
+  .btn-blanco{background:#fff;color:var(--azul)}
+  .btn-vidrio{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff}
+  .tarjeta-tasa{position:relative;z-index:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:24px;backdrop-filter:blur(6px)}
+  .tarjeta-tasa .titulo{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#c7d7ff;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .tarjeta-tasa .valor{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:8px 0 4px}
+  .tarjeta-tasa .valor span{font-size:18px;font-weight:600;color:#c7d7ff;margin-right:6px}
+  .tarjeta-tasa .estado{font-size:12px;color:#c7d7ff;display:flex;align-items:center;gap:6px}
+  .punto{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+  .punto.error{background:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.2)}
+  .tarjeta-tasa .fila{display:flex;gap:8px;margin-top:16px}
+  .tarjeta-tasa input{flex:1;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;padding:0 12px;font:inherit;font-weight:700;outline:none;min-width:0}
+  .tarjeta-tasa input::placeholder{color:#c7d7ff}
+  .icono-btn{width:40px;height:40px;border-radius:10px;background:#fff;color:var(--azul);display:grid;place-items:center;flex-shrink:0}
+  .girando svg{animation:girar 1s linear infinite}
+  @keyframes girar{to{transform:rotate(360deg)}}
+
+  .ventajas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .ventaja{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:13px;color:var(--gris)}
+  .ventaja b{display:block;color:var(--tinta);font-size:14px}
+  .ventaja .ic{width:38px;height:38px;border-radius:10px;background:var(--azul-claro);color:var(--azul);display:grid;place-items:center;flex-shrink:0}
+
+  /* ---------- Categorías ---------- */
+  .chips{position:sticky;top:68px;z-index:30;background:var(--fondo);padding:18px 0 12px}
+  .chips .contenedor{display:flex;flex-wrap:wrap;gap:8px}
+  .chips .contenedor::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;height:38px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--linea);font-size:13px;font-weight:600;color:var(--gris);transition:all .2s}
+  .chip:hover{border-color:#cbd5e1;color:var(--tinta)}
+  .chip.activo{background:var(--tinta);border-color:var(--tinta);color:#fff}
+
+  /* ---------- Catálogo ---------- */
+  .seccion{padding:18px 0 8px}
+  .seccion-cabecera{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}
+  .seccion h2{font-size:22px;letter-spacing:-.02em;font-weight:800}
+  .seccion .cuenta{font-size:13px;color:var(--gris)}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .producto{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .25s,border-color .2s}
+  .producto:hover{transform:translateY(-3px);box-shadow:var(--sombra);border-color:#d5deea}
+  .foto{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--azul-claro)}
+  .foto img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .producto:hover .foto img{transform:scale(1.04)}
+  .foto .sin-foto{width:100%;height:100%;display:grid;place-items:center}
+  .foto .sin-foto div{width:76px;height:76px;border-radius:22px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+  .insignia{position:absolute;top:12px;left:12px;background:var(--amarillo);color:var(--tinta);font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+  .producto .info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .producto .cat{font-size:11px;font-weight:700;color:var(--azul-2);text-transform:uppercase;letter-spacing:.06em}
+  .producto h3{font-size:15px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  .producto .desc{font-size:12.5px;color:var(--gris);line-height:1.5}
+  .producto .pie{margin-top:auto;padding-top:12px;display:flex;align-items:end;justify-content:space-between;gap:8px}
+  .precio-bs{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .precio-bs small{font-size:12px;font-weight:600;color:var(--gris);margin-left:2px}
+  .precio-usd{font-size:12px;color:var(--gris);font-weight:600}
+  .agregar{width:42px;height:42px;border-radius:12px;background:var(--azul-2);color:#fff;display:grid;place-items:center;transition:background .2s,transform .15s;flex-shrink:0}
+  .agregar:hover{background:var(--azul)}
+  .agregar:active{transform:scale(.92)}
+  .agregar.ok{background:var(--verde)}
+  .vacio{text-align:center;color:var(--gris);padding:60px 0;display:none}
+
+  /* ---------- WhatsApp / Pie ---------- */
+  .contacto{margin:40px auto 0;background:var(--tinta);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .contacto h3{font-size:26px;letter-spacing:-.02em}
+  .contacto p{color:#94a3b8;margin-top:6px}
+  .btn-wa{background:#22c55e;color:#fff;height:52px;padding:0 24px;border-radius:14px;font-weight:800;display:inline-flex;gap:10px;align-items:center;text-decoration:none}
+  footer{text-align:center;color:var(--gris);font-size:12px;padding:28px 0 40px}
+
+  /* ---------- Carrito ---------- */
+  .velo{position:fixed;inset:0;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+  .velo.abierto{opacity:1;pointer-events:auto}
+  .panel{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+  .panel.abierto{transform:none}
+  .panel header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--linea)}
+  .panel header h3{font-size:18px}
+  .lista{flex:1;overflow-y:auto;padding:12px 20px}
+  .item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+  .item .mini{width:52px;height:52px;border-radius:12px;background:var(--azul-claro);overflow:hidden;display:grid;place-items:center;flex-shrink:0;color:var(--azul)}
+  .item .mini img{width:100%;height:100%;object-fit:cover}
+  .item .datos{flex:1;min-width:0}
+  .item .datos b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .datos span{font-size:12px;color:var(--gris)}
+  .cantidad{display:flex;align-items:center;border:1px solid var(--linea);border-radius:10px;height:34px}
+  .cantidad button{width:30px;height:100%;color:var(--gris);font-weight:700}
+  .cantidad input{width:42px;text-align:center;border:0;font:inherit;font-weight:700;font-size:13px;outline:none;-moz-appearance:textfield}
+  .cantidad input::-webkit-outer-spin-button,.cantidad input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .panel .totales{padding:20px;border-top:1px solid var(--linea);background:#fafbfd}
+  .totales .linea{display:flex;justify-content:space-between;font-size:14px;color:var(--gris);margin-bottom:6px}
+  .totales .linea.grande{color:var(--tinta);font-size:22px;font-weight:800;margin:10px 0 16px}
+  .totales .btn-wa{width:100%;justify-content:center}
+  .totales .limpiar{width:100%;margin-top:10px;font-size:13px;color:var(--gris);text-decoration:underline}
+  .totales .btn-pagar{background:var(--azul-2)}
+  .pago{display:none;flex:1;overflow-y:auto;padding:16px 20px 28px}
+  .panel.pagando .lista,.panel.pagando .totales{display:none!important}
+  .panel.pagando .pago{display:block}
+  .volver{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--gris);margin-bottom:14px}
+  .pago-total{background:linear-gradient(120deg,#0b1f5c,var(--azul-2));color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column}
+  .pago-total span{font-size:12px;color:#c7d7ff;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .pago-total b{font-size:30px;letter-spacing:-.02em;margin:2px 0}
+  .pago-total small{font-size:12px;color:#c7d7ff}
+  .paso{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;margin:22px 0 10px}
+  .paso span{width:24px;height:24px;border-radius:50%;background:var(--tinta);color:#fff;font-size:12px;display:grid;place-items:center;flex-shrink:0}
+  .bancos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .banco{border:1.5px solid var(--linea);border-radius:12px;padding:10px 6px;font-size:12.5px;font-weight:700;text-align:center;background:#fff;line-height:1.2}
+  .banco small{display:block;font-weight:500;color:var(--gris);font-size:11px;margin-top:2px}
+  .banco.activo{border-color:var(--azul-2);background:var(--azul-claro);color:var(--azul)}
+  .datos-pago{margin-top:12px;border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+  .dato{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--linea)}
+  .dato:last-child{border-bottom:0}
+  .dato span{font-size:11.5px;color:var(--gris);display:block}
+  .dato b{font-size:15px}
+  .copiar{font-size:12px;font-weight:700;color:var(--azul-2);background:var(--azul-claro);padding:7px 12px;border-radius:8px;flex-shrink:0}
+  .copiar.ok{background:#dcfce7;color:var(--verde)}
+  .nota{font-size:12.5px;color:var(--gris);line-height:1.5;margin-top:10px}
+  .campo{display:block;font-size:12.5px;font-weight:600;color:var(--gris);margin-bottom:10px}
+  .campo input,.campo select{display:block;width:100%;margin-top:5px;height:44px;border:1px solid var(--linea);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;color:var(--tinta);background:#fff;outline:none}
+  .campo input:focus,.campo select:focus{border-color:var(--azul-2);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+  .campo input.error{border-color:#ef4444}
+  .pago .btn-wa{width:100%;justify-content:center;border:0}
+  /* ---------- QR del sitio ---------- */
+  .compartir{margin:40px auto 0;background:#fff;border:1px solid var(--linea);border-radius:28px;padding:32px 36px;display:flex;align-items:center;gap:32px}
+  .compartir .qr{width:150px;height:150px;flex-shrink:0;border:1px solid var(--linea);border-radius:16px;padding:8px;background:#fff;image-rendering:pixelated}
+  .compartir h3{font-size:22px;letter-spacing:-.02em}
+  .compartir p{color:var(--gris);line-height:1.6;margin-top:8px;max-width:560px;font-size:14.5px}
+  .compartir .btn-compartir{text-decoration:none;margin-top:16px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--azul-claro);color:var(--azul);font-weight:700;font-size:14px}
+  .solo-impresion{display:none}
+  .cat-mini{font-size:11px;font-weight:700;color:var(--azul-2);text-transform:uppercase;letter-spacing:.06em}
+  .compartir h3{margin-top:4px}
+  .qr-ayuda{font-size:13px!important;margin-top:6px!important}
+  @media (max-width:860px){
+    .compartir{padding:24px 22px}
+    .compartir .qr,.txt-pc{display:none}   /* en el celular no tiene sentido escanear su propia pantalla */
+  }
+  .carrito-vacio{text-align:center;color:var(--gris);padding:60px 10px;font-size:14px}
+
+  .aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:70;pointer-events:none}
+  .aviso.ver{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:minmax(0,1fr);padding:32px 22px}
+    .ventajas{grid-template-columns:repeat(2,1fr)}
+    .marca small{display:none}
+  }
+  @media (max-width:560px){
+    .barra .contenedor{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}
+    .buscador{order:3;max-width:none;flex-basis:100%}
+    .chips{top:118px}
+    .chips .contenedor{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:44px;
+      -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);
+              mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+    .rejilla{grid-template-columns:repeat(2,1fr);gap:12px}
+    .producto .info{padding:12px}
+    .producto .desc{display:none}
+    .precio-bs{font-size:16px}
+    .agregar{width:36px;height:36px}
+    .contacto{padding:28px 22px}
+  }
+
+  /* ---------- Versión para imprimir la lista ---------- */
+  @media print{
+    .compartir{display:none!important}
+    .solo-impresion{display:flex!important;gap:16px;align-items:center;margin:20px 0;padding-top:12px;border-top:2px solid #000;font-size:13px;line-height:1.5;break-inside:avoid}
+    .barra,.chips,.logo-hero,.hero .acciones,.tarjeta-tasa .fila,.ventajas,.agregar,.contacto,.panel,.velo,.aviso,.foto{display:none!important}
+    body{background:#fff}
+    .hero{background:none;color:#000;padding:0 0 12px;border-bottom:2px solid #000;border-radius:0}
+    .hero p,.tarjeta-tasa .titulo,.tarjeta-tasa .estado{color:#333}
+    .tarjeta-tasa{border:0;padding:0;background:none}
+    .rejilla{display:block}
+    .producto{border:0;border-bottom:1px solid #ddd;border-radius:0;break-inside:avoid}
+    .producto .info{flex-direction:row;align-items:center;padding:6px 0;gap:12px}
+    .producto .desc,.producto .cat{display:none}
+    .producto .pie{margin:0 0 0 auto;padding:0}
+  }
+</style>
 </head>
 <body>
-    <div id="root"></div>
 
-    <!-- Script principal sin módulos (Evita errores de CORS y bloqueos en la web) -->
-    <script type="text/babel">
-        // Extraemos React directamente del navegador
-        const { useState, useEffect } = window.React;
-        const { createRoot } = window.ReactDOM;
+<!-- ================= BARRA SUPERIOR ================= -->
+<div class="barra">
+  <div class="contenedor">
+    <div class="marca">
+      <img class="logo" src="" alt="Logo Centro Fotocopiado SS">
+      <div>Centro Fotocopiado SS<small>Inversiones &amp; Servicios</small></div>
+    </div>
+    <label class="buscador">
+      <i data-lucide="search" width="18" height="18"></i>
+      <input id="buscar" type="search" placeholder="Buscar: copias, stickers, formateo..." autocomplete="off">
+    </label>
+    <button class="btn-carrito" id="abrirCarrito" aria-label="Ver pedido">
+      <i data-lucide="shopping-bag" width="20" height="20"></i>
+      <span class="burbuja" id="burbuja"></span>
+    </button>
+  </div>
+</div>
 
-        const App = () => {
-          // Tasa del BCV con memoria local
-          const [bcvRate, setBcvRate] = useState(() => {
-            const savedRate = localStorage.getItem('centro_ss_bcvRate');
-            return savedRate ? parseFloat(savedRate) : 36.00;
-          });
+<!-- ================= PORTADA ================= -->
+<section class="portada">
+  <div class="contenedor">
+    <div class="hero">
+      <div style="position:relative;z-index:1">
+        <img class="logo-hero" src="" alt="">
+        <span class="etiqueta"><i data-lucide="sparkles" width="14" height="14"></i> Calidad Epson · Servicio Express</span>
+        <h1>Imprime, tramita y resuelve todo en un solo lugar</h1>
+        <p>Envíanos tus documentos por WhatsApp y te los tenemos listos para retirar. Precios en dólares y bolívares a la tasa oficial del día.</p>
+        <div class="acciones">
+          <a class="btn btn-blanco" href="#catalogo"><i data-lucide="layout-grid" width="18" height="18"></i> Ver catálogo</a>
+          <button class="btn btn-vidrio" onclick="window.print()"><i data-lucide="printer" width="18" height="18"></i> Imprimir lista</button>
+        </div>
+      </div>
+      <div class="tarjeta-tasa">
+        <div class="titulo">Tasa oficial BCV <span id="fechaTasa"></span></div>
+        <div class="valor"><span>Bs.</span><b id="tasaTexto">—</b></div>
+        <div class="estado"><span class="punto" id="puntoTasa"></span><span id="estadoTasa">Consultando tasa...</span></div>
+      </div>
+    </div>
 
-          const [isFetchingRate, setIsFetchingRate] = useState(false);
-          const [fetchError, setFetchError] = useState(false);
+    <div class="ventajas">
+      <div class="ventaja"><div class="ic"><i data-lucide="zap" width="18" height="18"></i></div><div><b>Servicio express</b>Listo en minutos</div></div>
+      <div class="ventaja"><div class="ic"><i data-lucide="message-circle" width="18" height="18"></i></div><div><b>Pide en línea</b>Envía por WhatsApp</div></div>
+      <div class="ventaja"><div class="ic"><i data-lucide="badge-check" width="18" height="18"></i></div><div><b>Calidad Epson</b>Colores nítidos</div></div>
+      <div class="ventaja"><div class="ic"><i data-lucide="wallet" width="18" height="18"></i></div><div><b>Pago en Bs. o $</b>A tasa del día</div></div>
+    </div>
+  </div>
+</section>
 
-          const fetchBCVRate = async () => {
-            setIsFetchingRate(true);
-            setFetchError(false); // Reseteamos el error al intentar de nuevo
-            
-            try {
-                // Intento 1: Servidor Principal
-                const response = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
-                if (response.ok) {
-                    const data = await response.json();
-                    if (data && data.promedio) {
-                        setBcvRate(data.promedio);
-                        localStorage.setItem('centro_ss_bcvRate', data.promedio.toString());
-                        setIsFetchingRate(false);
-                        return; // Éxito, terminamos aquí
-                    }
-                }
-            } catch (error) {
-                console.warn("Fallo servidor principal, intentando alternativa...");
-            }
-            
-            // Intento 2: Servidor de Respaldo (Si el primero falla)
-            try {
-                const response2 = await fetch('https://pydolarvenezuela-api.vercel.app/api/v1/dollar/unit/bcv');
-                if (response2.ok) {
-                    const data2 = await response2.json();
-                    if (data2 && data2.price) {
-                        setBcvRate(data2.price);
-                        localStorage.setItem('centro_ss_bcvRate', data2.price.toString());
-                        setIsFetchingRate(false);
-                        return; // Éxito con el respaldo
-                    }
-                }
-            } catch (error2) {
-                console.error("Fallo servidor de respaldo:", error2);
-            }
+<!-- ================= CATEGORÍAS ================= -->
+<nav class="chips" id="catalogo"><div class="contenedor" id="chips"></div></nav>
 
-            // Si ambos fallan (No hay internet o los servidores cayeron)
-            setFetchError(true);
-            setIsFetchingRate(false);
-            
-            // Quitamos la alerta roja después de 3 segundos
-            setTimeout(() => setFetchError(false), 3000);
-          };
+<!-- ================= PRODUCTOS ================= -->
+<main class="contenedor">
+  <section class="seccion">
+    <div class="seccion-cabecera">
+      <h2 id="tituloSeccion">Todos los productos y servicios</h2>
+      <span class="cuenta" id="cuenta"></span>
+    </div>
+    <div class="rejilla" id="rejilla"></div>
+    <p class="vacio" id="vacio">No encontramos nada con esa búsqueda.</p>
+  </section>
 
-          // Renderizar iconos cuando carga la página
-          useEffect(() => {
-            fetchBCVRate();
-            if (window.lucide) {
-                window.lucide.createIcons();
-            }
-          }, []);
+  <section class="compartir">
+    <img class="qr" src="Sitio%20Web%20Centro%20Fotocopiado%20SS.png" alt="Código QR del sitio web centrofotocopiadoss.com.ve">
+    <div>
+      <span class="cat-mini">Nuestro sitio web oficial</span>
+      <h3>Conoce todo lo que hacemos en centrofotocopiadoss.com.ve</h3>
+      <p>Además de esta lista de precios, en nuestro sitio web principal puedes <b>subir tus archivos para imprimir</b> y retirarlos en tienda o recibirlos, solicitar <b>soporte técnico remoto</b> para tu computadora y pedir <b>asesoría académica</b> (normas APA, corrección de estilo y formato de tesis).</p>
+      <p class="txt-pc qr-ayuda">Escanea el código con la cámara de tu celular para abrirlo.</p>
+      <a class="btn-compartir" href="https://www.centrofotocopiadoss.com.ve/" target="_blank" rel="noopener"><i data-lucide="globe" width="18" height="18"></i> Visitar el sitio web</a>
+    </div>
+  </section>
 
-          // Renderizar iconos cada vez que cambien los datos
-          useEffect(() => {
-            if (window.lucide) {
-                window.lucide.createIcons();
-            }
-          });
+  <section class="contacto">
+    <div>
+      <h3>¿Tienes documentos por imprimir?</h3>
+      <p>Escríbenos y te los tenemos listos para retirar.</p>
+    </div>
+    <a class="btn-wa" id="waContacto" target="_blank" rel="noopener"><i data-lucide="message-circle" width="20" height="20"></i> +58 412-1969318</a>
+  </section>
+</main>
 
-          useEffect(() => {
-            localStorage.setItem('centro_ss_bcvRate', bcvRate.toString());
-          }, [bcvRate]);
+<div class="solo-impresion" id="pieImpresion">
+  <img src="Sitio%20Web%20Centro%20Fotocopiado%20SS.png" alt="" style="width:110px;height:110px;image-rendering:pixelated">
+  <div><b>Visita nuestro sitio web: www.centrofotocopiadoss.com.ve</b><br>Sube tus archivos para imprimir, solicita soporte técnico remoto o asesoría académica.<br>WhatsApp: +58 412-1969318</div>
+</div>
+<footer>© <span id="anio"></span> Centro Fotocopiado SS · Precios calculados según tasa oficial. Montos referenciales.</footer>
 
-          // Datos de contacto y Rutas
-          const contactInfo = {
-            phone: "+58 412-1969318",
-            link: "https://bit.ly/Centro_Fotocopiado_SS"
-          };
-          const localLogoUrl = "./descarga.png";
-          const localQrUrl = "./Sitio Web Centro Fotocopiado SS.png";
+<!-- ================= CARRITO ================= -->
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" aria-label="Tu pedido">
+  <header>
+    <h3>Tu pedido</h3>
+    <button id="cerrarCarrito" aria-label="Cerrar"><i data-lucide="x" width="22" height="22"></i></button>
+  </header>
+  <div class="lista" id="listaCarrito"></div>
+  <div class="totales" id="totales">
+    <div class="linea"><span>Total en dólares</span><b id="totalUsd">$0.00</b></div>
+    <div class="linea grande"><span>Total</span><span id="totalBs">Bs. 0</span></div>
+    <button class="btn-wa btn-pagar" id="irAPagar"><i data-lucide="smartphone" width="18" height="18"></i> Pagar con Pago Móvil</button>
+    <button class="limpiar" id="enviarPedido">Solo enviar pedido (pagar después)</button>
+    <button class="limpiar" id="vaciar">Vaciar pedido</button>
+  </div>
 
-          // LISTA DE SERVICIOS ACTUALIZADA CON TUS NUEVAS COMPRAS
-          const [services] = useState([
-            // IMPRESIONES B/N
-            { id: 1, name: 'Copia / Impresión B/N (Carta)', usd: 0.15, icon: 'file-text', category: 'Impresiones (Papel Normal)', iconClass: 'text-gray-700' },
-            { id: 20, name: 'Copia / Impresión B/N (Oficio)', usd: 0.20, icon: 'file-text', category: 'Impresiones (Papel Normal)', iconClass: 'text-gray-700' },
-            
-            // IMPRESIONES COLOR MEDIO
-            { id: 2, name: 'Copia / Impresión Color (Carta)', usd: 0.25, icon: 'file-text', category: 'Impresiones (Papel Normal)', iconClass: 'text-blue-500' },
-            { id: 21, name: 'Copia / Impresión Color (Oficio)', usd: 0.30, icon: 'file-text', category: 'Impresiones (Papel Normal)', iconClass: 'text-blue-500' },
-            
-            // IMPRESIONES FULL COLOR
-            { id: 4, name: 'Impresión Color Full (Carta)', usd: 0.50, icon: 'layers', category: 'Impresiones (Papel Normal)', iconClass: 'text-blue-600' },
-            { id: 22, name: 'Impresión Color Full (Oficio)', usd: 0.60, icon: 'layers', category: 'Impresiones (Papel Normal)', iconClass: 'text-blue-600' },
-            
-            // IMPRESIONES PREMIUM (Agregado el Autoadhesivo)
-            { id: 48, name: 'Impresión Stickers (Autoadhesivo Brillante A4)', usd: 2.50, icon: 'image', category: 'Impresiones Premium', iconClass: 'text-amber-500' },
-            { id: 32, name: 'Impresión B/N (Cartulina Opalina)', usd: 0.50, icon: 'file-text', category: 'Impresiones Premium', iconClass: 'text-purple-600' },
-            { id: 33, name: 'Impresión Color (Cartulina Opalina)', usd: 0.80, icon: 'file-text', category: 'Impresiones Premium', iconClass: 'text-purple-600' },
-            { id: 34, name: 'Impresión Full Color (Opalina)', usd: 1.00, icon: 'layers', category: 'Impresiones Premium', iconClass: 'text-purple-700' },
-            { id: 5, name: 'Fondo Negro (Papel Fotográfico)', usd: 2.00, icon: 'file-text', category: 'Impresiones Premium', iconClass: 'text-gray-900' },
-            { id: 14, name: 'Foto Tamaño Carta (Papel Foto)', usd: 2.00, icon: 'camera', category: 'Impresiones Premium', iconClass: 'text-pink-600' },
-            { id: 35, name: 'Foto Tamaño A4 (Papel Foto)', usd: 2.00, icon: 'camera', category: 'Impresiones Premium', iconClass: 'text-pink-600' },
-            { id: 6, name: '8 Fotos Tipo Carnet', usd: 3.00, icon: 'camera', category: 'Impresiones Premium', iconClass: 'text-pink-700' },
-            
-            // TRÁMITES EN LÍNEA
-            { id: 44, name: 'Trámites Básicos', description: 'Citas de Cédula (SAIME), Actualización de RIF, Antecedentes Penales y Planillas rápidas.', usd: 3.00, icon: 'globe', category: 'Trámites en Línea', iconClass: 'text-blue-500' },
-            { id: 46, name: 'Trámites Complejos', description: 'Citas de Pasaporte, Recuperación de claves/usuarios bloqueados, Creación de correos y Apostillas.', usd: 5.00, icon: 'user-check', category: 'Trámites en Línea', iconClass: 'text-blue-700' },
+  <!-- ---------- Paso de pago ---------- -->
+  <div class="pago" id="pago">
+    <button class="volver" id="volver"><i data-lucide="arrow-left" width="16" height="16"></i> Volver al pedido</button>
 
-            // PLASTIFICADOS
-            { id: 7, name: 'Plastificado Carnet / Cédula', usd: 0.50, icon: 'shield-check', category: 'Plastificados', iconClass: 'text-gray-700' },
-            { id: 8, name: 'Plastificado Carta', usd: 1.50, icon: 'shield-check', category: 'Plastificados', iconClass: 'text-gray-700' },
-            { id: 9, name: 'Plastificado Oficio', usd: 2.00, icon: 'shield-check', category: 'Plastificados', iconClass: 'text-gray-700' },
+    <div class="pago-total">
+      <span>Monto a pagar</span>
+      <b id="pagoMonto">Bs. 0</b>
+      <small id="pagoRef">REF. $0.00 · Tasa 0</small>
+    </div>
 
-            // ENCUADERNACIONES
-            { id: 42, name: 'Encuadernado Básico (Hasta 50 hjs)', usd: 1.50, icon: 'book', category: 'Encuadernaciones', iconClass: 'text-blue-600' },
-            { id: 43, name: 'Encuadernado + Portada Plastificada', usd: 2.50, icon: 'book', category: 'Encuadernaciones', iconClass: 'text-blue-800' },
-            
-            // DISEÑO Y REDACCIÓN
-            { id: 36, name: 'Redacción Carta / Permiso (Solo diseño)', usd: 3.00, icon: 'pen-tool', category: 'Diseño y Redacción', iconClass: 'text-emerald-600' },
-            { id: 37, name: 'Actualizar CV (Solo diseño)', usd: 5.00, icon: 'layout-template', category: 'Diseño y Redacción', iconClass: 'text-emerald-600' },
-            { id: 38, name: 'Creación CV desde cero (Solo diseño)', usd: 10.00, icon: 'layout-template', category: 'Diseño y Redacción', iconClass: 'text-emerald-700' },
-            { id: 39, name: 'Diseño Post / Historia (Solo diseño)', usd: 5.00, icon: 'palette', category: 'Diseño y Redacción', iconClass: 'text-emerald-600' },
-            { id: 40, name: 'Diseño Básico Tarjeta/Volante', usd: 8.00, icon: 'palette', category: 'Diseño y Redacción', iconClass: 'text-emerald-700' },
+    <p class="paso"><span>1</span> Elige el banco al que vas a pagar</p>
+    <div class="bancos" id="bancos"></div>
 
-            // SOPORTE TÉCNICO
-            { id: 25, name: 'Formateo Básico (Sin respaldo)', usd: 15.00, icon: 'monitor', category: 'Soporte Técnico', iconClass: 'text-orange-500' },
-            { id: 26, name: 'Formateo Completo (Con respaldo)', usd: 25.00, icon: 'monitor', category: 'Soporte Técnico', iconClass: 'text-orange-600' },
-            { id: 10, name: 'Recuperación Datos (Hasta 32GB)', usd: 5.00, icon: 'hard-drive', category: 'Soporte Técnico', iconClass: 'text-orange-400' },
-            { id: 12, name: 'Recuperación Datos (Disco Duro)', usd: 15.00, icon: 'hard-drive', category: 'Soporte Técnico', iconClass: 'text-orange-600' },
-            { id: 27, name: 'Optimización / PC Lenta', usd: 10.00, icon: 'settings', category: 'Soporte Técnico', iconClass: 'text-gray-600' },
-            { id: 28, name: 'Limpieza de Virus + Antivirus', usd: 10.00, icon: 'shield-check', category: 'Soporte Técnico', iconClass: 'text-red-500' },
-            { id: 29, name: 'Instalación Programas (Office/Diseño)', usd: 5.00, icon: 'wrench', category: 'Soporte Técnico', iconClass: 'text-gray-700' },
-            { id: 30, name: 'Configuración Impresora / Drivers', usd: 5.00, icon: 'printer', category: 'Soporte Técnico', iconClass: 'text-gray-600' },
-            { id: 23, name: 'Activación Windows / Licencias', usd: 5.00, icon: 'settings', category: 'Soporte Técnico', iconClass: 'text-gray-500' },
-            { id: 31, name: 'Revisión / Otro problema Software', usd: 5.00, icon: 'wrench', category: 'Soporte Técnico', iconClass: 'text-gray-400' },
+    <div class="datos-pago" id="datosPago"></div>
+    <p class="nota">Toca <b>Copiar</b> en cada dato y pégalo en la app de tu banco. Si pagas desde el mismo banco, suele ser más rápido.</p>
 
-            // DESCARGAS
-            { id: 15, name: 'Descarga de Canción (MP3)', usd: 0.10, icon: 'music', category: 'Descargas Digitales', iconClass: 'text-indigo-500' },
-            { id: 16, name: 'Descarga de Video (MP4)', usd: 0.20, icon: 'video', category: 'Descargas Digitales', iconClass: 'text-indigo-500' },
-            { id: 17, name: 'Llenado de Memoria (Por 1 GB)', usd: 1.00, icon: 'database', category: 'Descargas Digitales', iconClass: 'text-indigo-600' },
+    <p class="paso"><span>2</span> Después de pagar, completa esto</p>
+    <label class="campo">Número de referencia (o los últimos 6 dígitos)
+      <input id="fRef" inputmode="numeric" placeholder="Ej: 123456" maxlength="20">
+    </label>
+    <label class="campo">Banco desde donde pagaste
+      <select id="fBanco"></select>
+    </label>
+    <label class="campo">Teléfono desde donde pagaste
+      <input id="fTel" inputmode="tel" placeholder="Ej: 0414-1234567" maxlength="14">
+    </label>
+    <label class="campo">Tu nombre
+      <input id="fNombre" placeholder="Para identificar tu pedido" maxlength="40">
+    </label>
 
-            // PAPELERÍA Y ARTÍCULOS (Nuevas carpetas y sobres agregados)
-            { id: 18, name: 'Funda Protectora (Unidad)', usd: 0.30, icon: 'package', category: 'Papelería y Artículos', iconClass: 'text-teal-500' },
-            { id: 19, name: 'Funda Protectora (Promo 2x)', usd: 0.50, icon: 'package', category: 'Papelería y Artículos', iconClass: 'text-teal-600' },
-            { id: 52, name: 'Carpeta Marrón (Carta)', usd: 0.80, icon: 'folder', category: 'Papelería y Artículos', iconClass: 'text-amber-700' },
-            { id: 49, name: 'Carpeta Marrón (Oficio)', usd: 1.00, icon: 'folder', category: 'Papelería y Artículos', iconClass: 'text-amber-800' },
-            { id: 50, name: 'Sobre Manila (Carta)', usd: 0.50, icon: 'mail', category: 'Papelería y Artículos', iconClass: 'text-amber-500' },
-            { id: 51, name: 'Sobre Manila (Oficio)', usd: 0.60, icon: 'mail', category: 'Papelería y Artículos', iconClass: 'text-amber-600' },
-          ]);
+    <p class="paso"><span>3</span> Envía tu comprobante</p>
+    <button class="btn-wa" id="enviarPago"><i data-lucide="send" width="18" height="18"></i> Enviar comprobante por WhatsApp</button>
+    <p class="nota">Se abrirá WhatsApp con tu pedido y los datos del pago. <b>Adjunta la captura del pago</b> en ese mismo chat. Te confirmamos apenas lo verifiquemos.</p>
+  </div>
+</aside>
+<div class="aviso" id="aviso"></div>
 
-          const calculateBs = (usd) => {
-            const raw = usd * bcvRate;
-            return Math.ceil(raw / 5) * 5;
-          };
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+/* Logo de la empresa (incrustado para que siempre se vea) */
+const LOGO = "descarga.png";
+document.querySelectorAll(".logo, .logo-hero").forEach(i => i.src = LOGO);
+document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => l.href = LOGO);
 
-          const handlePrint = () => {
-            setTimeout(() => {
-              window.print();
-            }, 100);
-          };
+/* =====================================================================
+   ✏️  AQUÍ EDITAS TU NEGOCIO
+   ---------------------------------------------------------------------
+   • whatsapp: tu número con código de país, solo dígitos.
+   • tasaRespaldo: se usa si no hay internet para consultar el BCV.
+   • Para cada producto:
+       nombre  → cómo se llama
+       precio  → en dólares (REF), con punto: 0.15
+       cat     → la categoría (debe coincidir con una de "categorias")
+       icono   → dibujito que sale si NO hay foto (nombres en lucide.dev/icons)
+       foto    → ruta de la foto, ej: "img/stickers.jpg"  (déjalo "" si no hay)
+       desc    → texto corto opcional
+       destacado → true para ponerle la etiqueta "Popular"
+   ===================================================================== */
+const NEGOCIO = {
+  whatsapp: "584121969318",
+  whatsappVisible: "+58 412-1969318",
+  tasaRespaldo: 937.35,
+};
 
-          const formatCurrency = (value) => {
-            return new Intl.NumberFormat('es-VE', {
-              style: 'currency',
-              currency: 'VES',
-              minimumFractionDigits: 2,
-            }).format(value);
-          };
+/* Tus cuentas para Pago Móvil (aparecen al tocar "Pagar") */
+const CUENTAS = [
+  { banco:"Provincial", codigo:"0108", telefono:"0412-1969318", cedula:"V-20.172.203", titular:"Yaibeth Simo" },
+  { banco:"Exterior",   codigo:"0115", telefono:"0412-1969318", cedula:"V-20.172.203", titular:"Yaibeth Simo" },
+  { banco:"Bancamiga",  codigo:"0172", telefono:"0412-1969318", cedula:"V-20.172.203", titular:"Yaibeth Simo" },
+];
 
-          return (
-            <div className="min-h-screen bg-gray-100 p-4 md:p-8 font-sans">
-              <style>
-                {`
-                  body { font-family: 'Inter', sans-serif; }
-                  .bg-brand-blue { background-color: #2B7FFF; }
-                  .text-brand-blue { color: #2B7FFF; }
-                  .border-brand-blue { border-color: #2B7FFF; }
-                  
-                  @media print {
-                    .no-print { display: none !important; }
-                    body { 
-                      background-color: white !important; 
-                      padding: 0 !important; 
-                      margin: 0 !important;
-                      -webkit-print-color-adjust: exact !important;
-                      print-color-adjust: exact !important;
-                    }
-                    #printable-poster { 
-                      width: 100% !important; 
-                      max-width: none !important; 
-                      box-shadow: none !important; 
-                      margin: 0 !important; 
-                      border: none !important; 
-                      border-radius: 0 !important;
-                      position: absolute;
-                      top: 0;
-                      left: 0;
-                    }
-                    @page { margin: 0; size: auto; }
-                  }
-                `}
-              </style>
+/* Bancos que el cliente puede elegir como "banco desde donde pagó" */
+const BANCOS_VE = ["Banco de Venezuela","Banesco","Mercantil","Provincial","Bancamiga","Exterior","BNC","Bancaribe",
+  "Banco del Tesoro","Bicentenario","Banco Plaza","Venezolano de Crédito","Banco Activo","Bancrecer","Mi Banco",
+  "100% Banco","Banfanb","Banco Caroní","Sofitasa","Banco Fondo Común (BFC)","Del Sur","R4","Otro"];
 
-              {/* PANEL DE CONTROL SUPERIOR */}
-              <div className="max-w-4xl mx-auto space-y-6 mb-8 no-print">
-                <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-brand-blue">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="flex items-center gap-4">
-                      <div className="bg-brand-blue/10 p-3 rounded-full text-brand-blue">
-                        <i data-lucide="calculator"></i>
-                      </div>
-                      <div>
-                        <h2 className="text-xl font-black text-gray-800 uppercase tracking-tight">Centro Fotocopiado SS</h2>
-                        <p className="text-sm text-gray-500 font-medium">Panel de Gestión de Precios</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex flex-wrap items-center gap-4 bg-gray-50 p-4 rounded-xl border border-gray-100">
-                      <div className="flex flex-col">
-                        <span className="text-[10px] font-bold text-gray-400 uppercase ml-1 mb-1 flex items-center gap-2">
-                          Tasa del día
-                          <button onClick={fetchBCVRate} title="Actualizar desde BCV" className={`${fetchError ? "text-red-500" : "text-brand-blue"} hover:text-blue-800 transition-colors`}>
-                             {fetchError ? (
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                             ) : (
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={isFetchingRate ? "animate-spin" : ""}>
-                                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-                                  <path d="M3 3v5h5"/>
-                                </svg>
-                             )}
-                          </button>
-                        </span>
-                        <div className="relative">
-                          <span className="absolute left-3 top-2 text-gray-400 font-bold">Bs.</span>
-                          <input 
-                            type="number" step="0.01" value={bcvRate}
-                            onChange={(e) => setBcvRate(parseFloat(e.target.value) || 0)}
-                            className="pl-10 pr-4 py-2 border-2 border-gray-200 rounded-lg focus:border-brand-blue outline-none w-36 font-black text-brand-blue text-lg"
-                          />
-                        </div>
-                      </div>
-                      <button onClick={handlePrint} className="flex items-center gap-2 bg-brand-blue hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-lg shadow-lg active:scale-95 transition-all">
-                        <i data-lucide="printer"></i>
-                        IMPRIMIR
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+/* Fotos gratuitas de Pexels (pexels.com). Para usar una tuya: foto:"img/mifoto.jpg" */
+const px = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop`;
 
-              {/* CARTEL PRINCIPAL */}
-              <div id="printable-poster" className="max-w-4xl mx-auto bg-white shadow-2xl overflow-hidden rounded-3xl border border-gray-100 flex flex-col">
-                
-                {/* ENCABEZADO */}
-                <div className="bg-brand-blue text-white p-8 md:p-10 text-center relative overflow-hidden flex-shrink-0">
-                  <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
-                  <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-400/20 rounded-full -ml-20 -mb-20 blur-2xl"></div>
-                  
-                  <div className="relative z-10 flex flex-col items-center">
-                    {/* LOGO AREA ESTÁTICO */}
-                    <div className="flex justify-center mb-6">
-                        <img 
-                          src={localLogoUrl} 
-                          alt="Logo Centro Fotocopiado SS" 
-                          onError={(e) => { e.target.style.display = 'none'; console.error("Logo no encontrado."); }}
-                          className="h-32 object-contain drop-shadow-2xl bg-white p-3 rounded-2xl"
-                        />
-                    </div>
+const categorias = [
+  "Impresiones", "Impresiones Premium", "Trámites en Línea", "Diseño y Redacción",
+  "Soporte Técnico", "Plastificados", "Encuadernaciones", "Descargas Digitales", "Papelería"
+];
 
-                    <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none mb-2 drop-shadow-sm">
-                      Centro Fotocopiado SS
-                    </h1>
-                    <h2 className="text-lg md:text-xl font-bold tracking-[0.25em] uppercase opacity-90 mb-6">
-                      Inversiones & Servicios
-                    </h2>
-                    
-                    <div className="inline-flex items-center gap-3 bg-white/20 backdrop-blur-md px-8 py-2.5 rounded-full border border-white/30 shadow-inner">
-                      <span className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)]"></span>
-                      <span className="text-sm font-black tracking-widest uppercase">
-                        Tasa Hoy: {formatCurrency(bcvRate)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
+const productos = [
+  // ---------- Impresiones (papel normal) ----------
+  { nombre:"Copia / Impresión B/N (Carta)",   precio:0.15, cat:"Impresiones", icono:"file-text", foto:px(9301897), desc:"Blanco y negro, papel bond tamaño carta.", destacado:true },
+  { nombre:"Copia / Impresión B/N (Oficio)",  precio:0.20, cat:"Impresiones", icono:"file-text", foto:px(3791246), desc:"Blanco y negro, papel tamaño oficio." },
+  { nombre:"Copia / Impresión Color (Carta)", precio:0.25, cat:"Impresiones", icono:"palette",   foto:px(23534042), desc:"Color normal, tamaño carta." },
+  { nombre:"Copia / Impresión Color (Oficio)",precio:0.30, cat:"Impresiones", icono:"palette",   foto:px(17536002), desc:"Color normal, tamaño oficio." },
+  { nombre:"Impresión Full Color (Carta)",    precio:0.50, cat:"Impresiones", icono:"image",     foto:px(7014397), desc:"Página completa a color, tamaño carta." },
+  { nombre:"Impresión Full Color (Oficio)",   precio:0.60, cat:"Impresiones", icono:"image",     foto:px(5727002), desc:"Página completa a color, tamaño oficio." },
 
-                {/* CUERPO DE PRECIOS */}
-                <div className="bg-white p-8 md:p-12 flex-grow">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    {['Impresiones (Papel Normal)', 'Impresiones Premium', 'Trámites en Línea', 'Diseño y Redacción', 'Soporte Técnico', 'Plastificados', 'Encuadernaciones', 'Descargas Digitales', 'Papelería y Artículos'].map((cat) => {
-                      const isFullWidth = ['Soporte Técnico', 'Diseño y Redacción', 'Descargas Digitales', 'Papelería y Artículos'].includes(cat);
-                      const catServices = services.filter(s => s.category === cat && !s.hide);
-                      
-                      if (catServices.length === 0) return null;
+  // ---------- Impresiones Premium ----------
+  { nombre:"Impresión Stickers (Autoadhesivo Brillante A4)", precio:2.50, cat:"Impresiones Premium", icono:"sticker", foto:px(16605271), desc:"Papel autoadhesivo brillante.", destacado:true },
+  { nombre:"Impresión B/N (Cartulina Opalina)",   precio:0.50, cat:"Impresiones Premium", icono:"file",   foto:px(8177922), desc:"Ideal para certificados y diplomas." },
+  { nombre:"Impresión Color (Cartulina Opalina)", precio:0.80, cat:"Impresiones Premium", icono:"file",   foto:px(8177922), desc:"Opalina con impresión a color." },
+  { nombre:"Impresión Full Color (Opalina)",      precio:1.00, cat:"Impresiones Premium", icono:"file",   foto:px(37012315), desc:"Opalina a página completa." },
+  { nombre:"Fondo Negro (Papel Fotográfico)",     precio:2.00, cat:"Impresiones Premium", icono:"square", foto:px(5560617), desc:"Impresión con fondo negro." },
+  { nombre:"Foto Tamaño Carta (Papel Foto)",      precio:2.00, cat:"Impresiones Premium", icono:"camera", foto:px(9219062), desc:"Papel fotográfico tamaño carta." },
+  { nombre:"Foto Tamaño A4 (Papel Foto)",         precio:2.00, cat:"Impresiones Premium", icono:"camera", foto:px(10500586), desc:"Papel fotográfico tamaño A4." },
+  { nombre:"8 Fotos Tipo Carnet",                 precio:3.00, cat:"Impresiones Premium", icono:"contact",foto:px(36652029), desc:"Para cédula, pasaporte y carnets.", destacado:true },
 
-                      return (
-                        <div key={cat} className={isFullWidth ? 'md:col-span-2' : ''}>
-                          <div className="flex items-center gap-3 mb-6">
-                            <div className="h-10 w-2.5 bg-brand-blue rounded-full"></div>
-                            <h3 className="text-2xl font-black text-gray-800 uppercase tracking-tight">
-                              {cat}
-                            </h3>
-                          </div>
-                          
-                          <div className={`grid grid-cols-1 ${isFullWidth ? 'md:grid-cols-2 gap-x-8' : ''} gap-3`}>
-                            {catServices.map((service) => (
-                              <div key={service.id} className="flex items-center justify-between p-4 rounded-2xl border-2 border-gray-100 hover:border-brand-blue/30 hover:bg-blue-50/30 transition-all">
-                                <div className="flex items-center gap-5">
-                                    <div className={`bg-gray-100 p-3.5 rounded-xl ${service.iconClass || 'text-gray-700'}`}>
-                                      <i data-lucide={service.icon}></i>
-                                    </div>
-                                    <div>
-                                      <p className="font-black text-gray-900 text-lg leading-tight mb-1">{service.name}</p>
-                                      {service.description && (
-                                        <p className="text-xs text-gray-500 font-medium mb-2 leading-snug max-w-[250px] md:max-w-xs">{service.description}</p>
-                                      )}
-                                      <div className="flex items-center gap-2">
-                                         <span className="bg-brand-blue/10 text-brand-blue text-[10px] px-2.5 py-1 rounded font-black uppercase tracking-wider">Ref. ${service.usd.toFixed(2)}</span>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <div className="text-right flex flex-col items-end min-w-fit ml-4">
-                                    <span className="text-3xl font-black text-brand-blue tracking-tighter tabular-nums">
-                                      {calculateBs(service.usd).toLocaleString('es-VE')}
-                                    </span>
-                                    <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Bolívares</span>
-                                  </div>
-                                </div>
-                              ))}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+  // ---------- Trámites en línea ----------
+  { nombre:"Trámites Básicos",  precio:3.00, cat:"Trámites en Línea", icono:"globe",       foto:px(7821577), desc:"Citas de cédula (SAIME), actualización de RIF, antecedentes penales y planillas rápidas." },
+  { nombre:"Trámites Complejos",precio:5.00, cat:"Trámites en Línea", icono:"shield-check",foto:px(1604025), desc:"Citas de pasaporte, recuperación de claves, creación de correos y apostillas." },
 
-                {/* PIE DE PÁGINA */}
-                <div className="bg-gray-900 text-white p-12 flex-shrink-0">
-                  <div className="flex flex-col md:flex-row justify-between items-center gap-12">
-                    <div className="text-center md:text-left flex-1">
-                      <h4 className="text-2xl font-black uppercase mb-6 tracking-tight flex items-center justify-center md:justify-start gap-3">
-                        <i data-lucide="message-circle" className="text-green-400 w-8 h-8"></i>
-                        ¡Contáctanos por WhatsApp!
-                      </h4>
-                      <div className="space-y-4">
-                        <a href={contactInfo.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 bg-white/10 hover:bg-white/20 p-4 px-6 rounded-2xl border border-white/10 transition-all cursor-pointer no-underline group">
-                          <i data-lucide="smartphone" className="text-brand-blue w-7 h-7 group-hover:scale-110 transition-transform"></i>
-                          <div className="text-left">
-                            <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Escríbenos al</p>
-                            <p className="text-2xl font-black tracking-tighter">{contactInfo.phone}</p>
-                          </div>
-                        </a>
-                        <p className="text-gray-400 text-sm font-medium">Recibimos tus documentos en línea y los tenemos listos para retirar.</p>
-                      </div>
-                    </div>
+  // ---------- Diseño y redacción ----------
+  { nombre:"Redacción Carta / Permiso", precio:3.00,  cat:"Diseño y Redacción", icono:"pen-line",   foto:px(6249395), desc:"Solo diseño." },
+  { nombre:"Actualizar CV",             precio:5.00,  cat:"Diseño y Redacción", icono:"file-user",  foto:px(590044), desc:"Solo diseño." },
+  { nombre:"Creación de CV desde cero", precio:10.00, cat:"Diseño y Redacción", icono:"file-plus",  foto:px(4101343), desc:"Solo diseño." },
+  { nombre:"Diseño Post / Historia",    precio:5.00,  cat:"Diseño y Redacción", icono:"smartphone", foto:px(3850246), desc:"Para redes sociales. Solo diseño." },
+  { nombre:"Diseño Básico Tarjeta / Volante", precio:8.00, cat:"Diseño y Redacción", icono:"layout", foto:px(5706020), desc:"Tarjetas de presentación o volantes." },
 
-                    {/* QR AREA FIJO */}
-                    <div className="bg-white p-5 rounded-3xl shadow-2xl flex flex-col items-center gap-3">
-                      <div className="bg-white p-3 rounded-2xl border-4 border-gray-50 flex items-center justify-center relative overflow-hidden">
-                        <img 
-                          src={localQrUrl} 
-                          alt="WhatsApp QR Code"
-                          onError={(e) => { e.target.style.display = 'none'; console.error("QR no encontrado."); }} 
-                          className="w-32 h-32 md:w-40 md:h-40 object-cover"
-                        />
-                      </div>
-                      <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">Escanea y Envía</span>
-                    </div>
-                  </div>
+  // ---------- Soporte técnico ----------
+  { nombre:"Formateo Básico (Sin respaldo)",   precio:15.00, cat:"Soporte Técnico", icono:"hard-drive",  foto:px(4705618), desc:"Reinstalación limpia del sistema." },
+  { nombre:"Formateo Completo (Con respaldo)", precio:25.00, cat:"Soporte Técnico", icono:"hard-drive",  foto:px(4705603), desc:"Incluye respaldo de tu información." },
+  { nombre:"Recuperación de Datos (Hasta 32GB)", precio:5.00, cat:"Soporte Técnico", icono:"usb",       foto:px(4792751), desc:"Pendrives y memorias." },
+  { nombre:"Recuperación de Datos (Disco Duro)", precio:15.00,cat:"Soporte Técnico", icono:"database",  foto:px(5951759), desc:"Discos duros internos o externos." },
+  { nombre:"Optimización / PC Lenta",          precio:10.00, cat:"Soporte Técnico", icono:"gauge",       foto:px(4705634), desc:"Tu computadora más rápida." },
+  { nombre:"Limpieza de Virus + Antivirus",    precio:10.00, cat:"Soporte Técnico", icono:"bug-off",     foto:px(8879118), desc:"Eliminación de virus e instalación de antivirus." },
+  { nombre:"Instalación de Programas (Office/Diseño)", precio:5.00, cat:"Soporte Técnico", icono:"package", foto:px(7485213), desc:"Office, programas de diseño y más." },
+  { nombre:"Configuración de Impresora / Drivers", precio:5.00, cat:"Soporte Técnico", icono:"printer", foto:px(7014415), desc:"Instalación y configuración." },
+  { nombre:"Activación Windows / Licencias",   precio:5.00, cat:"Soporte Técnico", icono:"key-round",   foto:px(5483248), desc:"Activación de sistema y programas." },
+  { nombre:"Revisión / Otro problema de Software", precio:5.00, cat:"Soporte Técnico", icono:"wrench", foto:px(4705635), desc:"Diagnóstico y solución." },
 
-                  <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-center">
-                    <div className="flex gap-6 items-center">
-                       <span className="text-[10px] text-gray-500 font-black uppercase tracking-widest">Calidad Epson</span>
-                       <div className="w-1 h-1 bg-gray-700 rounded-full"></div>
-                       <span className="text-[10px] text-gray-500 font-black uppercase tracking-widest">Servicio Express</span>
-                    </div>
-                    <p className="text-[10px] text-gray-600 font-medium max-w-xs md:text-right">
-                      Precios calculados según tasa oficial. Montos referenciales.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        };
+  // ---------- Plastificados ----------
+  { nombre:"Plastificado Carnet / Cédula", precio:0.50, cat:"Plastificados", icono:"id-card",   foto:"", desc:"Protege tus documentos pequeños." },
+  { nombre:"Plastificado Carta",           precio:1.50, cat:"Plastificados", icono:"file-lock", foto:"", desc:"Hojas tamaño carta." },
+  { nombre:"Plastificado Oficio",          precio:2.00, cat:"Plastificados", icono:"file-lock", foto:"", desc:"Hojas tamaño oficio." },
 
-        const root = createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+  // ---------- Encuadernaciones ----------
+  { nombre:"Encuadernado Básico (Hasta 50 hojas)", precio:1.50, cat:"Encuadernaciones", icono:"book",      foto:px(12039670), desc:"Espiral con tapas." },
+  { nombre:"Encuadernado + Portada Plastificada",  precio:2.50, cat:"Encuadernaciones", icono:"book-open", foto:px(8039752), desc:"Con portada protegida." },
+
+  // ---------- Descargas digitales ----------
+  { nombre:"Descarga de Canción (MP3)",  precio:0.10, cat:"Descargas Digitales", icono:"music",  foto:px(1337753), desc:"Por canción." },
+  { nombre:"Descarga de Video (MP4)",    precio:0.20, cat:"Descargas Digitales", icono:"video",  foto:px(34689953), desc:"Por video." },
+  { nombre:"Llenado de Memoria (por 1 GB)", precio:1.00, cat:"Descargas Digitales", icono:"memory-stick", foto:px(10336136), desc:"Música, videos o archivos." },
+
+  // ---------- Papelería ----------
+  { nombre:"Funda Protectora (Unidad)", precio:0.30, cat:"Papelería", icono:"layers",    foto:"", desc:"Funda plástica transparente." },
+  { nombre:"Funda Protectora (Promo 2x)", precio:0.50, cat:"Papelería", icono:"layers",  foto:"", desc:"Llévate 2 a mejor precio.", destacado:true },
+  { nombre:"Carpeta Marrón (Carta)",    precio:0.80, cat:"Papelería", icono:"folder",    foto:px(8297536), desc:"Carpeta manila marrón." },
+  { nombre:"Carpeta Marrón (Oficio)",   precio:1.00, cat:"Papelería", icono:"folder",    foto:px(8297536), desc:"Carpeta manila marrón." },
+  { nombre:"Sobre Manila (Carta)",      precio:0.50, cat:"Papelería", icono:"mail",      foto:px(7390817), desc:"Sobre manila tamaño carta." },
+  { nombre:"Sobre Manila (Oficio)",     precio:0.60, cat:"Papelería", icono:"mail",      foto:px(190295), desc:"Sobre manila tamaño oficio." },
+];
+/* =========================== FIN DE LO EDITABLE =========================== */
+
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const leer = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+const fmtBs = n => n.toLocaleString("es-VE", { maximumFractionDigits: 0 });
+const fmtTasa = n => n.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Igual que en tu página anterior: se redondea hacia arriba al múltiplo de 5 más cercano
+const enBs = usd => Math.ceil((usd * tasa) / 5) * 5;
+const iconos = () => window.lucide && lucide.createIcons();
+productos.forEach((p, i) => p.id = i);
+
+/* ---------- Tasa BCV ---------- */
+let tasa = leer("ss_tasa", NEGOCIO.tasaRespaldo);
+
+function mostrarTasa(texto, error){
+  $("#tasaTexto").textContent = fmtTasa(tasa);
+  $("#estadoTasa").textContent = texto;
+  $("#puntoTasa").classList.toggle("error", !!error);
+  pintar(); pintarCarrito();
+}
+
+async function consultarTasa(){
+  const fuentes = [
+    ["https://ve.dolarapi.com/v1/dolares/oficial", d => d.promedio],
+    ["https://pydolarvenezuela-api.vercel.app/api/v1/dollar/unit/bcv", d => d.price],
+  ];
+  for (const [url, sacar] of fuentes){
+    try{
+      const r = await fetch(url, { cache:"no-store" });
+      if (!r.ok) continue;
+      const v = parseFloat(sacar(await r.json()));
+      if (v > 0){
+        tasa = v; guardar("ss_tasa", v);
+        return mostrarTasa("Actualizada automáticamente");
+      }
+    }catch(e){}
+  }
+  mostrarTasa("Sin conexión: usando última tasa guardada", true);
+}
+
+// Se vuelve a consultar sola cada 30 minutos y cuando el cliente regresa a la página
+setInterval(consultarTasa, 30 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) consultarTasa(); });
+
+/* ---------- Categorías y búsqueda ---------- */
+let catActiva = "Todos", busqueda = "";
+
+function pintarChips(){
+  $("#chips").innerHTML = ["Todos", ...categorias].map(c =>
+    `<button class="chip ${c === catActiva ? "activo" : ""}" data-cat="${c}">${c}</button>`).join("");
+  $("#chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    catActiva = b.dataset.cat; pintarChips(); pintar();
+  });
+}
+$("#buscar").addEventListener("input", e => { busqueda = e.target.value.trim().toLowerCase(); pintar(); });
+
+/* ---------- Catálogo ---------- */
+// Si una foto no carga, se muestra el ícono en su lugar
+function sinFoto(img, icono, tam){
+  const d = document.createElement("div"); d.className = "sin-foto";
+  d.innerHTML = `<div><i data-lucide="${icono}" width="${tam}" height="${tam}" color="#2563eb"></i></div>`;
+  img.replaceWith(d); iconos();
+}
+function imagenDe(p, tam){
+  return p.foto
+    ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy" onerror="sinFoto(this,'${p.icono || "package"}',${tam})">`
+    : `<div class="sin-foto"><div><i data-lucide="${p.icono || "package"}" width="${tam}" height="${tam}" color="#2563eb"></i></div></div>`;
+}
+
+function pintar(){
+  const sinAcentos = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const q = sinAcentos(busqueda);
+  const lista = productos.filter(p =>
+    (catActiva === "Todos" || p.cat === catActiva) &&
+    (!q || sinAcentos(p.nombre + " " + p.cat + " " + (p.desc || "")).includes(q)));
+
+  $("#tituloSeccion").textContent = catActiva === "Todos" ? "Todos los productos y servicios" : catActiva;
+  $("#cuenta").textContent = lista.length + (lista.length === 1 ? " artículo" : " artículos");
+  $("#vacio").style.display = lista.length ? "none" : "block";
+
+  $("#rejilla").innerHTML = lista.map(p => `
+    <article class="producto">
+      <div class="foto">${imagenDe(p, 34)}${p.destacado ? '<span class="insignia">Popular</span>' : ""}</div>
+      <div class="info">
+        <span class="cat">${p.cat}</span>
+        <h3>${p.nombre}</h3>
+        ${p.desc ? `<p class="desc">${p.desc}</p>` : ""}
+        <div class="pie">
+          <div>
+            <div class="precio-bs">${fmtBs(enBs(p.precio))}<small>Bs.</small></div>
+            <div class="precio-usd">REF. $${p.precio.toFixed(2)}</div>
+          </div>
+          <button class="agregar" data-id="${p.id}" aria-label="Agregar ${p.nombre}"><i data-lucide="plus" width="20" height="20"></i></button>
+        </div>
+      </div>
+    </article>`).join("");
+
+  $("#rejilla").querySelectorAll(".agregar").forEach(b => b.onclick = () => {
+    agregar(+b.dataset.id);
+    b.classList.add("ok"); b.innerHTML = '<i data-lucide="check" width="20" height="20"></i>'; iconos();
+    setTimeout(() => { b.classList.remove("ok"); b.innerHTML = '<i data-lucide="plus" width="20" height="20"></i>'; iconos(); }, 900);
+  });
+  iconos();
+}
+
+/* ---------- Pedido (carrito) ---------- */
+let carrito = leer("ss_carrito", {});
+
+function agregar(id){
+  carrito[id] = (carrito[id] || 0) + 1; guardar("ss_carrito", carrito);
+  pintarCarrito(); avisar("Agregado a tu pedido");
+}
+function cambiar(id, n){
+  n = Math.max(0, Math.floor(n) || 0);
+  if (n === 0) delete carrito[id]; else carrito[id] = n;
+  guardar("ss_carrito", carrito); pintarCarrito();
+}
+
+function pintarCarrito(){
+  const ids = Object.keys(carrito).filter(id => productos[id]);
+  const unidades = ids.reduce((s, id) => s + carrito[id], 0);
+  $("#burbuja").textContent = unidades || "";
+
+  if (!ids.length){
+    $("#listaCarrito").innerHTML = `<div class="carrito-vacio">Tu pedido está vacío.<br>Toca <b>+</b> en cualquier producto para agregarlo.</div>`;
+    $("#totales").style.display = "none"; $("#panel").classList.remove("pagando"); iconos(); return;
+  }
+  $("#totales").style.display = "block";
+
+  let usd = 0, bs = 0;
+  $("#listaCarrito").innerHTML = ids.map(id => {
+    const p = productos[id], c = carrito[id];
+    usd += p.precio * c; bs += enBs(p.precio) * c;
+    return `<div class="item">
+      <div class="mini">${p.foto ? `<img src="${p.foto}" alt="" onerror="this.remove()">` : `<i data-lucide="${p.icono || "package"}" width="22" height="22"></i>`}</div>
+      <div class="datos"><b>${p.nombre}</b><span>${fmtBs(enBs(p.precio))} Bs. c/u · REF. $${p.precio.toFixed(2)}</span></div>
+      <div class="cantidad">
+        <button data-menos="${id}" aria-label="Menos">−</button>
+        <input type="number" min="0" value="${c}" data-cant="${id}" aria-label="Cantidad">
+        <button data-mas="${id}" aria-label="Más">+</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  $("#totalUsd").textContent = "$" + usd.toFixed(2);
+  $("#totalBs").textContent = "Bs. " + fmtBs(bs);
+
+  $("#listaCarrito").querySelectorAll("[data-menos]").forEach(b => b.onclick = () => cambiar(b.dataset.menos, carrito[b.dataset.menos] - 1));
+  $("#listaCarrito").querySelectorAll("[data-mas]").forEach(b => b.onclick = () => cambiar(b.dataset.mas, carrito[b.dataset.mas] + 1));
+  $("#listaCarrito").querySelectorAll("[data-cant]").forEach(i => i.onchange = () => cambiar(i.dataset.cant, +i.value));
+  iconos();
+}
+
+function abrir(si){ $("#panel").classList.toggle("abierto", si); $("#velo").classList.toggle("abierto", si); }
+$("#abrirCarrito").onclick = () => abrir(true);
+$("#cerrarCarrito").onclick = () => abrir(false);
+$("#velo").onclick = () => abrir(false);
+$("#vaciar").onclick = () => { carrito = {}; guardar("ss_carrito", carrito); pintarCarrito(); };
+
+function resumen(){
+  const ids = Object.keys(carrito).filter(id => productos[id]);
+  let usd = 0, bs = 0;
+  const lineas = ids.map(id => {
+    const p = productos[id], c = carrito[id];
+    usd += p.precio * c; bs += enBs(p.precio) * c;
+    return `• ${c} x ${p.nombre} = ${fmtBs(enBs(p.precio) * c)} Bs.`;
+  });
+  return { lineas, usd, bs };
+}
+const abrirWa = texto => window.open(`https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank");
+
+$("#enviarPedido").onclick = () => {
+  const r = resumen();
+  abrirWa(`Hola, quiero hacer este pedido:\n\n${r.lineas.join("\n")}\n\nTotal: Bs. ${fmtBs(r.bs)} (REF. $${r.usd.toFixed(2)})\nTasa: ${fmtTasa(tasa)}`);
+};
+
+/* ---------- Pago Móvil ---------- */
+let cuentaSel = 0;
+$("#fBanco").innerHTML = '<option value="">Selecciona tu banco</option>' + BANCOS_VE.map(b => `<option>${b}</option>`).join("");
+
+async function copiarTexto(t, boton){
+  try { await navigator.clipboard.writeText(t); }
+  catch(e){ const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); }catch(_){} a.remove(); }
+  boton.textContent = "¡Copiado!"; boton.classList.add("ok");
+  setTimeout(() => { boton.textContent = "Copiar"; boton.classList.remove("ok"); }, 1400);
+}
+
+function pintarPago(){
+  const r = resumen(), c = CUENTAS[cuentaSel];
+  $("#pagoMonto").textContent = "Bs. " + fmtBs(r.bs);
+  $("#pagoRef").textContent = `REF. $${r.usd.toFixed(2)} · Tasa ${fmtTasa(tasa)}`;
+  $("#bancos").innerHTML = CUENTAS.map((k, i) =>
+    `<button class="banco ${i === cuentaSel ? "activo" : ""}" data-i="${i}">${k.banco}<small>${k.codigo}</small></button>`).join("");
+  $("#bancos").querySelectorAll(".banco").forEach(b => b.onclick = () => { cuentaSel = +b.dataset.i; pintarPago(); });
+  const filas = [
+    ["Banco", `${c.codigo} · ${c.banco}`, c.codigo],
+    ["Teléfono", c.telefono, c.telefono.replace(/\D/g, "")],
+    ["Cédula", c.cedula, c.cedula.replace(/\D/g, "")],
+    ["Monto (Bs.)", fmtBs(r.bs), String(r.bs)],
+  ];
+  if (c.titular) filas.splice(3, 0, ["Titular", c.titular, null]);
+  $("#datosPago").innerHTML = filas.map(([l, v, copia]) =>
+    `<div class="dato"><div><span>${l}</span><b>${v}</b></div>${copia !== null ? `<button class="copiar" data-c="${copia}">Copiar</button>` : ""}</div>`).join("");
+  $("#datosPago").querySelectorAll(".copiar").forEach(b => b.onclick = () => copiarTexto(b.dataset.c, b));
+}
+
+$("#irAPagar").onclick = () => { pintarPago(); $("#panel").classList.add("pagando"); iconos(); };
+$("#volver").onclick = () => $("#panel").classList.remove("pagando");
+
+$("#enviarPago").onclick = () => {
+  const ref = $("#fRef").value.trim(), banco = $("#fBanco").value, tel = $("#fTel").value.trim(), nombre = $("#fNombre").value.trim();
+  $("#fRef").classList.toggle("error", ref.replace(/\D/g, "").length < 4);
+  if (ref.replace(/\D/g, "").length < 4) { $("#fRef").focus(); return avisar("Escribe el número de referencia"); }
+  if (!banco) { $("#fBanco").focus(); return avisar("Elige el banco desde donde pagaste"); }
+  const r = resumen(), c = CUENTAS[cuentaSel];
+  abrirWa(
+`Hola, ya realicé el pago de mi pedido ✅
+
+🧾 *PEDIDO*
+${r.lineas.join("\n")}
+
+💰 *Total:* Bs. ${fmtBs(r.bs)} (REF. $${r.usd.toFixed(2)})
+Tasa: ${fmtTasa(tasa)}
+
+📲 *PAGO MÓVIL*
+Pagué a: ${c.banco} (${c.codigo})
+Desde: ${banco}${tel ? "\nTeléfono: " + tel : ""}
+Referencia: ${ref}${nombre ? "\nNombre: " + nombre : ""}
+
+📎 Adjunto la captura del pago.`);
+};
+
+/* ---------- Varios ---------- */
+let tAviso;
+function avisar(t){ const a = $("#aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove("ver"), 1600); }
+
+$("#waContacto").href = `https://wa.me/${NEGOCIO.whatsapp}`;
+$("#waContacto").lastChild.textContent = " " + NEGOCIO.whatsappVisible;
+$("#anio").textContent = new Date().getFullYear();
+$("#fechaTasa").textContent = new Date().toLocaleDateString("es-VE", { day:"2-digit", month:"short" });
+
+pintarChips();
+mostrarTasa("Consultando tasa...");
+consultarTasa();
+</script>
 </body>
 </html>

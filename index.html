@@ -27,7 +27,6 @@
   .barra .contenedor{display:flex;align-items:center;gap:16px;height:68px}
   .marca{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
   .marca .logo{width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid var(--linea);padding:3px;object-fit:contain}
-  .logo-hero{width:84px;height:84px;border-radius:20px;background:#fff;padding:8px;object-fit:contain;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:18px}
   .marca small{display:block;font-weight:500;font-size:11px;color:var(--gris);letter-spacing:.02em}
   .buscador{flex:1 1 300px;max-width:460px;position:relative}
   .buscador input{width:100%;height:42px;border:1px solid var(--linea);border-radius:999px;padding:0 16px 0 42px;font:inherit;font-size:14px;background:#fff;outline:none;transition:border .2s,box-shadow .2s}
@@ -105,11 +104,7 @@
   .vacio{text-align:center;color:var(--gris);padding:60px 0;display:none}
 
   /* ---------- WhatsApp / Pie ---------- */
-  .contacto{margin:40px auto 0;background:var(--tinta);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-  .contacto h3{font-size:26px;letter-spacing:-.02em}
-  .contacto p{color:#94a3b8;margin-top:6px}
   .btn-wa{background:#22c55e;color:#fff;height:52px;padding:0 24px;border-radius:14px;font-weight:800;display:inline-flex;gap:10px;align-items:center;text-decoration:none}
-  footer{text-align:center;color:var(--gris);font-size:12px;padding:28px 0 40px}
 
   /* ---------- Carrito ---------- */
   .velo{position:fixed;inset:0;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
@@ -162,20 +157,60 @@
   .campo input:focus,.campo select:focus{border-color:var(--azul-2);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
   .campo input.error{border-color:#ef4444}
   .pago .btn-wa{width:100%;justify-content:center;border:0}
-  /* ---------- QR del sitio ---------- */
-  .compartir{margin:40px auto 0;background:#fff;border:1px solid var(--linea);border-radius:28px;padding:32px 36px;display:flex;align-items:center;gap:32px}
-  .compartir .qr{width:150px;height:150px;flex-shrink:0;border:1px solid var(--linea);border-radius:16px;padding:8px;background:#fff;image-rendering:pixelated}
-  .compartir h3{font-size:22px;letter-spacing:-.02em}
-  .compartir p{color:var(--gris);line-height:1.6;margin-top:8px;max-width:560px;font-size:14.5px}
-  .compartir .btn-compartir{text-decoration:none;margin-top:16px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--azul-claro);color:var(--azul);font-weight:700;font-size:14px}
   .solo-impresion{display:none}
-  .cat-mini{font-size:11px;font-weight:700;color:var(--azul-2);text-transform:uppercase;letter-spacing:.06em}
-  .compartir h3{margin-top:4px}
-  .qr-ayuda{font-size:13px!important;margin-top:6px!important}
+  /* ---------- Pie de página ---------- */
+  .pie-sitio{margin-top:56px;background:#0b1224;color:#cbd5e1;border-top:3px solid var(--azul-2)}
+  .pie-sitio .contenedor{padding-top:52px}
+  .pie-cols{display:grid;grid-template-columns:1.3fr .9fr .9fr .9fr 1.2fr;gap:32px}
+  .pie-sitio h4{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+  .pie-sitio ul{list-style:none;display:grid;gap:10px}
+  .pie-sitio ul a,.pie-sitio ul button{color:#94a3b8;text-decoration:none;font-size:14px;text-align:left;transition:color .2s}
+  .pie-sitio ul a:hover,.pie-sitio ul button:hover{color:#fff}
+  .pie-logo{display:flex;align-items:center;gap:12px;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .pie-logo small{display:block;font-weight:500;font-size:11px;color:#94a3b8;letter-spacing:.02em}
+  .pie-logo .logo{width:48px;height:48px;border-radius:12px;background:#fff;padding:4px;object-fit:contain}
+  .pie-marca p{font-size:14px;line-height:1.65;color:#94a3b8;margin:16px 0 18px;max-width:340px}
+  .pie-web .qr{width:120px;height:120px;background:#fff;border-radius:12px;padding:6px;image-rendering:pixelated;margin-bottom:14px}
+  .pie-web p{font-size:13.5px;line-height:1.6;color:#94a3b8}
+  .pie-web a{color:#93c5fd;text-decoration:none;font-weight:600}
+  .pie-pagos{margin-top:44px;padding:26px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;gap:14px}
+  .pie-titulo{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .pie-bancos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .pie-bancos span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#e2e8f0;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+  .pie-nota-pago{font-size:12px;color:#64748b}
+  .pie-legal{border-top:1px solid rgba(255,255,255,.08);padding:22px 0 30px;text-align:center;font-size:12px;color:#64748b;line-height:1.7}
+  .wa-flotante{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(34,197,94,.45);z-index:45;transition:transform .2s}
+  .wa-flotante:hover{transform:scale(1.07)}
   @media (max-width:860px){
-    .compartir{padding:24px 22px}
-    .compartir .qr,.txt-pc{display:none}   /* en el celular no tiene sentido escanear su propia pantalla */
+    .pie-cols{grid-template-columns:1fr 1fr;gap:32px}
+    .pie-web{grid-column:1/-1}
+    .pie-marca{grid-column:1/-1}
+    .pie-web .qr{display:none}
   }
+  @media (max-width:480px){ .pie-cols{grid-template-columns:1fr} }
+  /* ---------- Ventanas legales ---------- */
+  .legal-velo{position:fixed;inset:0;background:rgba(15,23,42,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
+  .legal-velo.abierto{opacity:1;pointer-events:auto}
+  .legal{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:min(760px,calc(100% - 24px));max-height:calc(100vh - 48px);background:#fff;border-radius:20px;z-index:90;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:all .25s;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+  .legal.abierto{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+  .legal header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--linea)}
+  .legal header h2{font-size:20px;letter-spacing:-.02em}
+  .legal-cerrar{width:38px;height:38px;border-radius:10px;font-size:26px;line-height:1;color:var(--gris);background:#f1f5f9}
+  .legal-cerrar:hover{background:#e2e8f0;color:var(--tinta)}
+  .legal-cuerpo{overflow-y:auto;padding:8px 24px 28px;font-size:14.5px;line-height:1.7;color:#334155}
+  .legal-cuerpo h3{font-size:15px;color:var(--tinta);margin:22px 0 6px}
+  .legal-cuerpo h4{font-size:14px;color:var(--tinta);margin:14px 0 4px}
+  .legal-cuerpo p{margin:6px 0}
+  .legal-cuerpo ul{margin:6px 0 6px 20px}
+  .legal-cuerpo b{color:var(--tinta)}
+  .legal-nota{background:var(--azul-claro);color:var(--azul)!important;border-radius:12px;padding:10px 14px;font-size:13px;margin-top:16px!important}
+  .metodos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .metodos button{border:1.5px solid var(--linea);border-radius:12px;padding:10px 6px;font-size:13px;font-weight:700;background:#fff;line-height:1.2}
+  .metodos button small{display:block;font-weight:500;color:var(--gris);font-size:11px;margin-top:2px}
+  .metodos button.activo{border-color:var(--azul-2);background:var(--azul-claro);color:var(--azul)}
+  .sub-paso{font-size:12.5px;font-weight:600;color:var(--gris);margin:14px 0 8px}
+  .btn-paypal{display:flex;align-items:center;justify-content:center;height:46px;margin-top:12px;border-radius:12px;background:#ffc439;color:#111;font-weight:800;text-decoration:none}
+  .panel:not(.m-movil) .solo-movil,.panel:not(.m-paypal) .solo-paypal{display:none!important}
   .carrito-vacio{text-align:center;color:var(--gris);padding:60px 10px;font-size:14px}
 
   .aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:70;pointer-events:none}
@@ -198,14 +233,13 @@
     .producto .desc{display:none}
     .precio-bs{font-size:16px}
     .agregar{width:36px;height:36px}
-    .contacto{padding:28px 22px}
   }
 
   /* ---------- Versión para imprimir la lista ---------- */
   @media print{
-    .compartir{display:none!important}
+    .pie-sitio,.wa-flotante,.legal,.legal-velo{display:none!important}
     .solo-impresion{display:flex!important;gap:16px;align-items:center;margin:20px 0;padding-top:12px;border-top:2px solid #000;font-size:13px;line-height:1.5;break-inside:avoid}
-    .barra,.chips,.logo-hero,.hero .acciones,.tarjeta-tasa .fila,.ventajas,.agregar,.contacto,.panel,.velo,.aviso,.foto{display:none!important}
+    .barra,.chips,.hero .acciones,.tarjeta-tasa .fila,.ventajas,.agregar,.panel,.velo,.aviso,.foto{display:none!important}
     body{background:#fff}
     .hero{background:none;color:#000;padding:0 0 12px;border-bottom:2px solid #000;border-radius:0}
     .hero p,.tarjeta-tasa .titulo,.tarjeta-tasa .estado{color:#333}
@@ -243,12 +277,11 @@
   <div class="contenedor">
     <div class="hero">
       <div style="position:relative;z-index:1">
-        <img class="logo-hero" src="" alt="">
         <span class="etiqueta"><i data-lucide="sparkles" width="14" height="14"></i> Calidad Epson · Servicio Express</span>
         <h1>Imprime, tramita y resuelve todo en un solo lugar</h1>
         <p>Envíanos tus documentos por WhatsApp y te los tenemos listos para retirar. Precios en dólares y bolívares a la tasa oficial del día.</p>
         <div class="acciones">
-          <a class="btn btn-blanco" href="#catalogo"><i data-lucide="layout-grid" width="18" height="18"></i> Ver catálogo</a>
+          <a class="btn btn-blanco ir-catalogo" href="#catalogo"><i data-lucide="layout-grid" width="18" height="18"></i> Ver catálogo</a>
           <button class="btn btn-vidrio" onclick="window.print()"><i data-lucide="printer" width="18" height="18"></i> Imprimir lista</button>
         </div>
       </div>
@@ -269,6 +302,7 @@
 </section>
 
 <!-- ================= CATEGORÍAS ================= -->
+<div class="zona-catalogo">
 <nav class="chips" id="catalogo"><div class="contenedor" id="chips"></div></nav>
 
 <!-- ================= PRODUCTOS ================= -->
@@ -282,31 +316,61 @@
     <p class="vacio" id="vacio">No encontramos nada con esa búsqueda.</p>
   </section>
 
-  <section class="compartir">
-    <img class="qr" src="Sitio%20Web%20Centro%20Fotocopiado%20SS.png" alt="Código QR del sitio web centrofotocopiadoss.com.ve">
-    <div>
-      <span class="cat-mini">Nuestro sitio web oficial</span>
-      <h3>Conoce todo lo que hacemos en centrofotocopiadoss.com.ve</h3>
-      <p>Además de esta lista de precios, en nuestro sitio web principal puedes <b>subir tus archivos para imprimir</b> y retirarlos en tienda o recibirlos, solicitar <b>soporte técnico remoto</b> para tu computadora y pedir <b>asesoría académica</b> (normas APA, corrección de estilo y formato de tesis).</p>
-      <p class="txt-pc qr-ayuda">Escanea el código con la cámara de tu celular para abrirlo.</p>
-      <a class="btn-compartir" href="https://www.centrofotocopiadoss.com.ve/" target="_blank" rel="noopener"><i data-lucide="globe" width="18" height="18"></i> Visitar el sitio web</a>
-    </div>
-  </section>
-
-  <section class="contacto">
-    <div>
-      <h3>¿Tienes documentos por imprimir?</h3>
-      <p>Escríbenos y te los tenemos listos para retirar.</p>
-    </div>
-    <a class="btn-wa" id="waContacto" target="_blank" rel="noopener"><i data-lucide="message-circle" width="20" height="20"></i> +58 412-1969318</a>
-  </section>
 </main>
+</div>
 
 <div class="solo-impresion" id="pieImpresion">
   <img src="Sitio%20Web%20Centro%20Fotocopiado%20SS.png" alt="" style="width:110px;height:110px;image-rendering:pixelated">
   <div><b>Visita nuestro sitio web: www.centrofotocopiadoss.com.ve</b><br>Sube tus archivos para imprimir, solicita soporte técnico remoto o asesoría académica.<br>WhatsApp: +58 412-1969318</div>
 </div>
-<footer>© <span id="anio"></span> Centro Fotocopiado SS · Precios calculados según tasa oficial. Montos referenciales.</footer>
+<footer class="pie-sitio">
+  <div class="contenedor">
+    <div class="pie-cols">
+      <div class="pie-marca">
+        <div class="pie-logo"><img class="logo" src="" alt="Logo Centro Fotocopiado SS"><div>Centro Fotocopiado SS<small>Inversiones &amp; Servicios</small></div></div>
+        <p>Impresiones, fotocopias, trámites en línea, diseño, soporte técnico y papelería. Envíanos tus documentos y te los tenemos listos para retirar.</p>
+      </div>
+      <div>
+        <h4>Catálogo</h4>
+        <ul id="pieCategorias"></ul>
+      </div>
+      <div>
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a class="ir-catalogo" href="#catalogo">Ver catálogo</a></li>
+          <li><a href="#" id="pieCarrito">Mi pedido</a></li>
+          <li><a href="#" onclick="window.print();return false">Imprimir lista de precios</a></li>
+          <li><a href="https://www.centrofotocopiadoss.com.ve/" target="_blank" rel="noopener">Sitio web oficial</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legales</h4>
+        <ul>
+          <li><a href="#terminos" class="abrir-legal">Términos y Condiciones</a></li>
+          <li><a href="#politicas" class="abrir-legal">Políticas de Seguridad</a></li>
+        </ul>
+      </div>
+      <div class="pie-web">
+        <h4>Nuestro sitio web</h4>
+        <img class="qr" src="Sitio%20Web%20Centro%20Fotocopiado%20SS.png" alt="Código QR de centrofotocopiadoss.com.ve">
+        <p>En <a href="https://www.centrofotocopiadoss.com.ve/" target="_blank" rel="noopener">centrofotocopiadoss.com.ve</a> puedes subir tus archivos para imprimir, pedir soporte técnico remoto y asesoría académica (APA, corrección de estilo y formato de tesis).</p>
+      </div>
+    </div>
+
+    <div class="pie-pagos">
+      <span class="pie-titulo"><i data-lucide="shield-check" width="16" height="16"></i> Métodos de pago</span>
+      <div class="pie-bancos"><span>Pago Móvil: Provincial · Exterior · Bancamiga</span><span>Binance (USDT)</span><span>PayPal (+ comisión)</span><span>Efectivo en tienda</span></div>
+      <small class="pie-nota-pago">Precios en Bs. a tasa oficial BCV del día · Referencia en dólares</small>
+    </div>
+
+    <div class="pie-legal">
+      <p>Precios calculados según la tasa oficial del BCV del día. Montos referenciales, sujetos a cambio.</p>
+      <p>© <span id="anio"></span> Centro Fotocopiado SS · Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" id="waFlotante" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><i data-lucide="message-circle" width="26" height="26"></i></a>
 
 <!-- ================= CARRITO ================= -->
 <div class="velo" id="velo"></div>
@@ -319,7 +383,7 @@
   <div class="totales" id="totales">
     <div class="linea"><span>Total en dólares</span><b id="totalUsd">$0.00</b></div>
     <div class="linea grande"><span>Total</span><span id="totalBs">Bs. 0</span></div>
-    <button class="btn-wa btn-pagar" id="irAPagar"><i data-lucide="smartphone" width="18" height="18"></i> Pagar con Pago Móvil</button>
+    <button class="btn-wa btn-pagar" id="irAPagar"><i data-lucide="wallet" width="18" height="18"></i> Pagar pedido</button>
     <button class="limpiar" id="enviarPedido">Solo enviar pedido (pagar después)</button>
     <button class="limpiar" id="vaciar">Vaciar pedido</button>
   </div>
@@ -334,20 +398,30 @@
       <small id="pagoRef">REF. $0.00 · Tasa 0</small>
     </div>
 
-    <p class="paso"><span>1</span> Elige el banco al que vas a pagar</p>
-    <div class="bancos" id="bancos"></div>
+    <p class="paso"><span>1</span> Elige cómo vas a pagar</p>
+    <div class="metodos" id="metodos">
+      <button data-m="movil" class="activo">Pago Móvil<small>Bolívares</small></button>
+      <button data-m="binance">Binance<small>USDT</small></button>
+      <button data-m="paypal">PayPal<small>Dólares</small></button>
+    </div>
+
+    <div class="solo-movil">
+      <p class="sub-paso">Banco al que vas a pagar</p>
+      <div class="bancos" id="bancos"></div>
+    </div>
 
     <div class="datos-pago" id="datosPago"></div>
-    <p class="nota">Toca <b>Copiar</b> en cada dato y pégalo en la app de tu banco. Si pagas desde el mismo banco, suele ser más rápido.</p>
+    <a class="btn-paypal solo-paypal" id="btnPaypal" target="_blank" rel="noopener">Pagar con PayPal</a>
+    <p class="nota" id="notaPago"></p>
 
     <p class="paso"><span>2</span> Después de pagar, completa esto</p>
-    <label class="campo">Número de referencia (o los últimos 6 dígitos)
-      <input id="fRef" inputmode="numeric" placeholder="Ej: 123456" maxlength="20">
+    <label class="campo"><span id="fRefLabel">Número de referencia (o los últimos 6 dígitos)</span>
+      <input id="fRef" placeholder="Ej: 123456" maxlength="40">
     </label>
-    <label class="campo">Banco desde donde pagaste
+    <label class="campo solo-movil">Banco desde donde pagaste
       <select id="fBanco"></select>
     </label>
-    <label class="campo">Teléfono desde donde pagaste
+    <label class="campo solo-movil">Teléfono desde donde pagaste
       <input id="fTel" inputmode="tel" placeholder="Ej: 0414-1234567" maxlength="14">
     </label>
     <label class="campo">Tu nombre
@@ -361,11 +435,109 @@
 </aside>
 <div class="aviso" id="aviso"></div>
 
+<!-- ================= LEGALES ================= -->
+<div class="legal-velo" id="legalVelo"></div>
+<section class="legal" id="terminos" role="dialog" aria-modal="true" aria-labelledby="tTerminos">
+  <header><h2 id="tTerminos">Términos y Condiciones</h2><button class="legal-cerrar" aria-label="Cerrar">×</button></header>
+  <div class="legal-cuerpo">
+      <p class="legal-nota">Estas condiciones aplican también a esta lista de precios (centrofocopiadoss.netlify.app) y a los pedidos y pagos enviados desde ella.</p>
+      <p>Última actualización: 17/02/2026</p>
+      <p>Bienvenido a Centro Fotocopiado SS.</p>
+      <p>Los presentes Términos y Condiciones los cuales regulan los servicios suministrados mediante la web www.centrofotocopiadoss.com y sus canales de comunicación que pueden estar sujetos a modificaciones (WhatsApp, Correo Electrónico), debiendo considerar que con la solicitud de cualquier servicio que este centro de fotocopiados preste, el cliente acepta obligarse jurídicamente por estas condiciones conforme al Decreto con Fuerza de Ley sobre Mensajes de Datos y Firmas Electrónicas de Venezuela, que atribuye la plena validez jurídica a la contratación electrónica.</p>
+      <h3>1. IDENTIFICACIÓN DEL PRESTADOR</h3>
+      <p><b>Nombre Comercial:</b> Centro Fotocopiado SS</p>
+      <p><b>Ubicación Física:</b> Calle Planta de Hielo, Sector Santa Ana, El Tigrito, Estado Anzoátegui, Venezuela.</p>
+      <p><b>Contacto:</b> +584121969318</p>
+      <h3>2. DESCRIPCIÓN DE LOS SERVICIOS</h3>
+      <p>Centro Fotocopiado SS ofrece tres líneas de servicio principales:</p>
+      <p><b>Impresión y Copistería:</b> Recepción de archivos digitales para su impresión física.</p>
+      <p><b>Soporte Técnico Remoto:</b> Diagnóstico y reparación de software vía conexión a distancia.</p>
+      <p><b>Servicios Académicos:</b> Asesoría, transcripción y corrección de estilo para documentos digitales (monografías, mapas mentales, mapas conceptuales, infografías, diapositivas, ensayos, tesis, TFM y mucho más).</p>
+      <h3>3. CONDICIONES DEL SERVICIO DE IMPRESIÓN</h3>
+      <p><b>Responsabilidad del Archivo:</b> El cliente es responsable de verificar la calidad, ortografía y formato de los archivos que envía a través de nuestro formulario web o WhatsApp. Centro Fotocopiado SS no se hace responsable por errores de diseño o baja resolución presentes en el archivo original del cliente.</p>
+      <p><b>Derechos de Autor:</b> El cliente declara tener los derechos de reproducción de los documentos enviados. Nos reservamos el derecho de rechazar la impresión de material que viole leyes de propiedad intelectual o contenido ilícito.</p>
+      <p><b>Retiro de Pedidos:</b> Los trabajos impresos deben ser retirados en nuestra sede física en El Tigrito, Anzoátegui, salvo acuerdo previo de entrega a domicilio (delivery), cuyo costo es adicional.</p>
+      <h3>4. CONDICIONES DEL SOPORTE TÉCNICO REMOTO</h3>
+      <p><b>Naturaleza del Servicio:</b> Este servicio es exclusivamente de software. No reparamos fallas de hardware (pantallas rotas, discos dañados, equipos que no encienden, etc.).</p>
+      <p><b>Conexión Remota:</b> El servicio se presta mediante la herramienta AnyDesk. El cliente debe estar presente frente al equipo y asegurar una conexión a internet estable.</p>
+      <p><b>Exención de Responsabilidad por Datos:</b> Aunque trabajamos con los más altos estándares de seguridad, el cliente debe realizar una copia de seguridad (backup) de su información importante antes de la intervención. Centro Fotocopiado SS no se hace responsable por pérdida de datos derivada de fallas preexistentes en el disco duro o virus informáticos agresivos.</p>
+      <p><b>Garantía del Servicio:</b> Si el problema de software persiste dentro de las 48 horas siguientes al servicio, realizaremos una nueva revisión sin costo adicional.</p>
+      <h3>5. CONDICIONES DE LOS SERVICIOS ACADÉMICOS</h3>
+      <p><b>Naturaleza de la Asesoría:</b> Nuestros servicios de redacción, corrección y asesoramiento serán considerados una herramienta de apoyo académico. El cliente es el responsable de realizar el estudio, defenderlo y presentarlo ante la autoridad competente. No garantizamos una calificación determinada (nota), ya que dicha calificación depende del rendimiento del estudiante, así como de valoraciones subjetivas.</p>
+      <p><b>Originalidad y Contenido:</b> Garantizamos contenido original, libre de plagio y adaptado a los formatos solicitados (APA, UPEL, Vancouver, etc.); sin embargo, el cliente debe comprometerse a realizar una revisión del material entregado antes de su primer uso final.</p>
+      <p><b>Política de Correcciones:</b></p>
+      <ul>
+      <li>Se incluyen correcciones gratuitas siempre que se basen en las instrucciones iniciales dadas por el cliente o por observaciones directas del tutor académico dentro de un lapso de 15 días continuos tras la entrega.</li>
+      <li>Si el cliente o su tutor cambian el tema, el enfoque o las instrucciones originales después de elaborado el trabajo, dichas modificaciones tendrán un costo adicional.</li>
+      </ul>
+      <p><b>Tiempos de Entrega:</b> Los plazos de entrega se acuerdan mutuamente al inicio. No nos hacemos responsables por retrasos derivados de la falta de información oportuna por parte del cliente.</p>
+      <h3>6. PRECIOS, PAGOS Y PRESUPUESTOS</h3>
+      <p><b>Moneda:</b> Los precios pueden estar expresados en Bolívares (Bs) o en Divisas referenciales. Los pagos en Bolívares se calcularán a la Tasa Oficial del Banco Central de Venezuela (BCV) vigente al momento del pago, conforme a la normativa legal.</p>
+      <p><b>Validez de Presupuestos:</b> Las cotizaciones enviadas por WhatsApp tienen una validez de 24 horas, debido a la fluctuación cambiaria y costos de insumos.</p>
+      <p><b>Métodos de Pago:</b> Aceptamos Pago Móvil, Transferencias Bancarias, Binance, PayPal y Efectivo en sede. Para servicios remotos o impresiones grandes, se requiere el pago total o un anticipo del 50% antes de iniciar el trabajo.</p>
+      <h3>7. POLÍTICA DE GARANTÍAS Y DEVOLUCIONES</h3>
+      <p>De conformidad con la Ley de Protección al Consumidor y al Usuario:</p>
+      <p><b>Impresiones:</b> Si el producto final presenta defectos de impresión imputables a nuestras máquinas (manchas, rayas, hojas faltantes), nos obligamos a reimprimir el trabajo sin costo o devolver el dinero. No aplica devolución si el error estaba en el archivo enviado por el cliente.</p>
+      <p><b>Servicios Académicos y Soporte:</b> Se garantiza la prestación del servicio conforme a lo acordado. En caso de disconformidad justificada, el cliente tiene derecho a solicitar las correcciones necesarias dentro de un lapso razonable.</p>
+      <h3>8. PRIVACIDAD Y CONFIDENCIALIDAD</h3>
+      <p>Garantizamos la confidencialidad de los documentos académicos, archivos personales y accesos remotos. Ningún archivo será compartido con terceros ni utilizado para fines distintos al servicio contratado. Una vez entregado el trabajo, los archivos del cliente son eliminados de nuestros sistemas en un lapso de 15 días por seguridad.</p>
+      <h3>9. LEY APLICABLE Y JURISDICCIÓN</h3>
+      <p>Estos términos se rigen por las leyes de la República Bolivariana de Venezuela. Cualquier controversia será sometida a los tribunales competentes del Estado Anzoátegui o a los mecanismos de conciliación de la SUNDDE.</p>
+  </div>
+</section>
+<section class="legal" id="politicas" role="dialog" aria-modal="true" aria-labelledby="tPoliticas">
+  <header><h2 id="tPoliticas">Políticas de Seguridad</h2><button class="legal-cerrar" aria-label="Cerrar">×</button></header>
+  <div class="legal-cuerpo">
+      <p class="legal-nota">Estas condiciones aplican también a esta lista de precios (centrofocopiadoss.netlify.app) y a los pedidos y pagos enviados desde ella.</p>
+      <h3>1. DATOS IDENTIFICATIVOS</h3>
+      <p>En cumplimiento con el deber de información y transparencia regulado en la Constitución de la República Bolivariana de Venezuela y la Ley de Protección al Consumidor y al Usuario, se exponen a continuación los datos identificativos del responsable del sitio web:</p>
+      <p><b>Nombre Comercial:</b> Centro Fotocopiado SS</p>
+      <p><b>Domicilio:</b> Calle Planta de Hielo, Sector Santa Ana, El Tigrito, Estado Anzoátegui, Venezuela.</p>
+      <p><b>Sitio Web:</b> www.centrofotocopiadoss.com</p>
+      <p><b>Teléfono/WhatsApp:</b> +584121969318</p>
+      <p><b>Correo Electrónico:</b> centrofotocopiadoss@gmail.com</p>
+      <h3>2. OBJETO Y ACEPTACIÓN</h3>
+      <p>El presente aviso legal regula el uso del sitio web www.centrofotocopiadoss.com, el cual pone a disposición de los usuarios servicios de impresión remota, copistería, soporte técnico informático y asesoría académica.</p>
+      <p>La navegación por el sitio web de Centro Fotocopiado SS atribuye la condición de usuario e implica la aceptación plena y sin reservas de todas y cada una de las disposiciones incluidas en este Aviso Legal.</p>
+      <h3>3. MARCO LEGAL VENEZOLANO</h3>
+      <p>Este sitio web se rige por la legislación venezolana vigente, específicamente:</p>
+      <p><b>Decreto con Fuerza de Ley sobre Mensajes de Datos y Firmas Electrónicas:</b> Garantizando que toda contratación, solicitud o comunicación realizada por vía electrónica (WhatsApp, Formularios Web o Correo) tiene plena validez jurídica y eficacia probatoria (Gaceta Oficial Nº 37.148).</p>
+      <p><b>Ley de Protección al Consumidor y al Usuario:</b> Garantizando el derecho a la información clara sobre precios, características de los servicios y garantías (Gaceta Oficial Nº 4.898).</p>
+      <h3>4. USO DEL SITIO WEB Y CAPTACIÓN DE DATOS</h3>
+      <h4>4.1. Veracidad de la Información:</h4>
+      <p>El usuario se compromete a que los datos facilitados a través de los formularios de carga de archivos o vía WhatsApp (nombre, instrucciones de impresión, descripción de fallas técnicas) son veraces y exactos.</p>
+      <h4>4.2. Recepción de Archivos (Google Drive):</h4>
+      <p>Para el servicio de impresión y copistería, este sitio web utiliza formularios integrados de Google. Al subir sus archivos (PDF, Word, imágenes), el usuario acepta que estos sean almacenados temporalmente en los servidores seguros de Google Drive propiedad de Centro Fotocopiado SS únicamente con la finalidad de procesar su pedido.</p>
+      <p><b>Confidencialidad:</b> Centro Fotocopiado SS se compromete a no divulgar, compartir ni utilizar los documentos académicos o personales del usuario para fines distintos a la impresión o corrección solicitada.</p>
+      <h4>4.3. Soporte Técnico Remoto:</h4>
+      <p>El usuario entiende y acepta que el servicio de soporte técnico se realiza mediante herramientas de conexión remota (AnyDesk). El usuario mantiene el control visual en todo momento y puede interrumpir la conexión cuando lo desee. Centro Fotocopiado SS no se hace responsable por fallas de hardware (físicas) preexistentes en el equipo del usuario.</p>
+      <h3>5. POLÍTICA DE PRECIOS Y PAGOS</h3>
+      <p>Conforme a la Ley de Protección al Consumidor:</p>
+      <ul>
+      <li>Los precios de los servicios serán informados claramente al usuario antes de concretar el pago.</li>
+      <li>En caso de ofertas o promociones, se indicarán las condiciones y tiempo de duración de las mismas.</li>
+      <li>El pago se coordinará a través de plataformas electrónicas o transferencias bancarias en moneda de curso legal o divisas según la tasa oficial vigente, previa coordinación por WhatsApp.</li>
+      </ul>
+      <h3>6. PROPIEDAD INTELECTUAL</h3>
+      <p>Todo el contenido del sitio web (textos, logotipos de Centro Fotocopiado SS, gráficos, estructura y diseño) es propiedad exclusiva de Centro Fotocopiado SS o de terceros que han autorizado su uso. Queda prohibida la reproducción total o parcial de los contenidos sin autorización expresa.</p>
+      <h3>7. LIMITACIÓN DE RESPONSABILIDAD</h3>
+      <p>Centro Fotocopiado SS no se hace responsable de:</p>
+      <ul>
+      <li>Interrupciones del servicio eléctrico o de internet que afecten la entrega de pedidos digitales o la conexión remota.</li>
+      <li>El contenido de los archivos que los usuarios envíen para imprimir. El usuario es el único responsable legal de los derechos de autor de los libros o documentos que solicite reproducir.</li>
+      <li>En el servicio de soporte técnico, no nos hacemos responsables por la pérdida de datos si el usuario no ha realizado una copia de seguridad previa, tal como se recomienda antes de cualquier intervención técnica.</li>
+      </ul>
+      <h3>8. JURISDICCIÓN Y LEY APLICABLE</h3>
+      <p>Para la resolución de todas las controversias o cuestiones relacionadas con el presente sitio web o de las actividades en él desarrolladas, será de aplicación la legislación venezolana, sometiéndose expresamente las partes a los Juzgados y Tribunales del Estado Anzoátegui o a los mecanismos de conciliación previstos por la autoridad competente en materia de protección al consumidor.</p>
+  </div>
+</section>
+
+
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script>
 /* Logo de la empresa (incrustado para que siempre se vea) */
 const LOGO = "descarga.png";
-document.querySelectorAll(".logo, .logo-hero").forEach(i => i.src = LOGO);
+document.querySelectorAll(".logo").forEach(i => i.src = LOGO);
 document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => l.href = LOGO);
 
 /* =====================================================================
@@ -394,6 +566,16 @@ const CUENTAS = [
   { banco:"Exterior",   codigo:"0115", telefono:"0412-1969318", cedula:"V-20.172.203", titular:"Yaibeth Simo" },
   { banco:"Bancamiga",  codigo:"0172", telefono:"0412-1969318", cedula:"V-20.172.203", titular:"Yaibeth Simo" },
 ];
+
+/* Otros métodos de pago */
+const OTROS_PAGOS = {
+  binanceUID: "40522745",        // tu UID / Pay ID de Binance
+  paypalUsuario: "yaibeth241",   // tu enlace es paypal.me/yaibeth241
+  // Comisión de PayPal para cuentas de Venezuela: 5,40 % + $0,30 por pago.
+  // El cliente paga un poco más para que tú recibas el precio completo. Pon 0 y 0 para quitar el recargo.
+  paypalPorcentaje: 5.4,
+  paypalFijo: 0.30,
+};
 
 /* Bancos que el cliente puede elegir como "banco desde donde pagó" */
 const BANCOS_VE = ["Banco de Venezuela","Banesco","Mercantil","Provincial","Bancamiga","Exterior","BNC","Bancaribe",
@@ -525,9 +707,7 @@ let catActiva = "Todos", busqueda = "";
 function pintarChips(){
   $("#chips").innerHTML = ["Todos", ...categorias].map(c =>
     `<button class="chip ${c === catActiva ? "activo" : ""}" data-cat="${c}">${c}</button>`).join("");
-  $("#chips").querySelectorAll(".chip").forEach(b => b.onclick = () => {
-    catActiva = b.dataset.cat; pintarChips(); pintar();
-  });
+  $("#chips").querySelectorAll(".chip").forEach(b => b.onclick = () => irACatalogo(b.dataset.cat));
 }
 $("#buscar").addEventListener("input", e => { busqueda = e.target.value.trim().toLowerCase(); pintar(); });
 
@@ -662,34 +842,90 @@ async function copiarTexto(t, boton){
   setTimeout(() => { boton.textContent = "Copiar"; boton.classList.remove("ok"); }, 1400);
 }
 
+let metodo = "movil";
+// Monto que debe pagar el cliente para que, después de la comisión, recibas el precio completo
+const montoPaypal = usd => {
+  const { paypalPorcentaje: pct, paypalFijo: fijo } = OTROS_PAGOS;
+  if (!pct && !fijo) return usd;
+  return Math.ceil(((usd + fijo) / (1 - pct / 100)) * 100) / 100;
+};
+
 function pintarPago(){
   const r = resumen(), c = CUENTAS[cuentaSel];
-  $("#pagoMonto").textContent = "Bs. " + fmtBs(r.bs);
-  $("#pagoRef").textContent = `REF. $${r.usd.toFixed(2)} · Tasa ${fmtTasa(tasa)}`;
-  $("#bancos").innerHTML = CUENTAS.map((k, i) =>
-    `<button class="banco ${i === cuentaSel ? "activo" : ""}" data-i="${i}">${k.banco}<small>${k.codigo}</small></button>`).join("");
-  $("#bancos").querySelectorAll(".banco").forEach(b => b.onclick = () => { cuentaSel = +b.dataset.i; pintarPago(); });
-  const filas = [
-    ["Banco", `${c.codigo} · ${c.banco}`, c.codigo],
-    ["Teléfono", c.telefono, c.telefono.replace(/\D/g, "")],
-    ["Cédula", c.cedula, c.cedula.replace(/\D/g, "")],
-    ["Monto (Bs.)", fmtBs(r.bs), String(r.bs)],
-  ];
-  if (c.titular) filas.splice(3, 0, ["Titular", c.titular, null]);
+  const panel = $("#panel");
+  ["movil","binance","paypal"].forEach(m => panel.classList.toggle("m-" + m, m === metodo));
+  $("#metodos").querySelectorAll("button").forEach(b => b.classList.toggle("activo", b.dataset.m === metodo));
+  let filas = [], nota = "";
+
+  if (metodo === "movil"){
+    $("#pagoMonto").textContent = "Bs. " + fmtBs(r.bs);
+    $("#pagoRef").textContent = `REF. $${r.usd.toFixed(2)} · Tasa ${fmtTasa(tasa)}`;
+    $("#bancos").innerHTML = CUENTAS.map((k, i) =>
+      `<button class="banco ${i === cuentaSel ? "activo" : ""}" data-i="${i}">${k.banco}<small>${k.codigo}</small></button>`).join("");
+    $("#bancos").querySelectorAll(".banco").forEach(b => b.onclick = () => { cuentaSel = +b.dataset.i; pintarPago(); });
+    filas = [
+      ["Banco", `${c.codigo} · ${c.banco}`, c.codigo],
+      ["Teléfono", c.telefono, c.telefono.replace(/\D/g, "")],
+      ["Cédula", c.cedula, c.cedula.replace(/\D/g, "")],
+      ["Monto (Bs.)", fmtBs(r.bs), String(r.bs)],
+    ];
+    if (c.titular) filas.splice(3, 0, ["Titular", c.titular, null]);
+    nota = "Toca <b>Copiar</b> en cada dato y pégalo en la app de tu banco. Si pagas desde el mismo banco, suele ser más rápido.";
+    $("#fRefLabel").textContent = "Número de referencia (o los últimos 6 dígitos)";
+    $("#fRef").placeholder = "Ej: 123456"; $("#fRef").inputMode = "numeric";
+  }
+  if (metodo === "binance"){
+    const usdt = r.usd.toFixed(2);
+    $("#pagoMonto").textContent = usdt + " USDT";
+    $("#pagoRef").textContent = `Equivale a Bs. ${fmtBs(r.bs)} · Tasa ${fmtTasa(tasa)}`;
+    filas = [
+      ["Binance Pay · UID", OTROS_PAGOS.binanceUID, OTROS_PAGOS.binanceUID],
+      ["Moneda", "USDT", null],
+      ["Monto (USDT)", usdt, usdt],
+    ];
+    nota = "En tu app de Binance entra a <b>Pagar → Enviar</b>, elige <b>Binance ID / UID</b>, pega el UID y envía el monto exacto en USDT.";
+    $("#fRefLabel").textContent = "ID de la orden de Binance Pay";
+    $("#fRef").placeholder = "Ej: 3456789012345678"; $("#fRef").inputMode = "numeric";
+  }
+  if (metodo === "paypal"){
+    const usd = montoPaypal(r.usd).toFixed(2);
+    $("#pagoMonto").textContent = "$" + usd;
+    const recargo = (montoPaypal(r.usd) - r.usd).toFixed(2);
+    $("#pagoRef").textContent = +recargo > 0 ? `Pedido $${r.usd.toFixed(2)} + $${recargo} de comisión PayPal` : "Pago en dólares por PayPal";
+    filas = [
+      ["PayPal", "paypal.me/" + OTROS_PAGOS.paypalUsuario, "https://paypal.me/" + OTROS_PAGOS.paypalUsuario],
+      ["Monto (USD)", usd, usd],
+    ];
+    if (montoPaypal(r.usd) > r.usd) filas.splice(1, 0, ["Comisión PayPal (5,4 % + $0,30)", "$" + (montoPaypal(r.usd) - r.usd).toFixed(2), null]);
+    $("#btnPaypal").href = `https://paypal.me/${OTROS_PAGOS.paypalUsuario}/${usd}USD`;
+    $("#btnPaypal").textContent = `Pagar $${usd} con PayPal`;
+    nota = "Toca el botón amarillo: se abre PayPal con el monto ya colocado. Al terminar, copia el <b>ID de transacción</b> que te muestra PayPal.";
+    $("#fRefLabel").textContent = "ID de transacción de PayPal (o el correo con el que pagaste)";
+    $("#fRef").placeholder = "Ej: 8AB12345CD678901E"; $("#fRef").inputMode = "text";
+  }
+
   $("#datosPago").innerHTML = filas.map(([l, v, copia]) =>
     `<div class="dato"><div><span>${l}</span><b>${v}</b></div>${copia !== null ? `<button class="copiar" data-c="${copia}">Copiar</button>` : ""}</div>`).join("");
   $("#datosPago").querySelectorAll(".copiar").forEach(b => b.onclick = () => copiarTexto(b.dataset.c, b));
+  $("#notaPago").innerHTML = nota;
 }
+$("#metodos").querySelectorAll("button").forEach(b => b.onclick = () => { metodo = b.dataset.m; pintarPago(); });
 
 $("#irAPagar").onclick = () => { pintarPago(); $("#panel").classList.add("pagando"); iconos(); };
+$("#panel").classList.add("m-movil");
 $("#volver").onclick = () => $("#panel").classList.remove("pagando");
 
 $("#enviarPago").onclick = () => {
   const ref = $("#fRef").value.trim(), banco = $("#fBanco").value, tel = $("#fTel").value.trim(), nombre = $("#fNombre").value.trim();
-  $("#fRef").classList.toggle("error", ref.replace(/\D/g, "").length < 4);
-  if (ref.replace(/\D/g, "").length < 4) { $("#fRef").focus(); return avisar("Escribe el número de referencia"); }
-  if (!banco) { $("#fBanco").focus(); return avisar("Elige el banco desde donde pagaste"); }
+  const refOk = metodo === "paypal" ? ref.length >= 4 : ref.replace(/\D/g, "").length >= 4;
+  $("#fRef").classList.toggle("error", !refOk);
+  if (!refOk) { $("#fRef").focus(); return avisar(metodo === "movil" ? "Escribe el número de referencia" : "Escribe el ID del pago"); }
+  if (metodo === "movil" && !banco) { $("#fBanco").focus(); return avisar("Elige el banco desde donde pagaste"); }
   const r = resumen(), c = CUENTAS[cuentaSel];
+  let bloque;
+  if (metodo === "movil") bloque = `📲 *PAGO MÓVIL*\nPagué a: ${c.banco} (${c.codigo})\nDesde: ${banco}${tel ? "\nTeléfono: " + tel : ""}\nReferencia: ${ref}`;
+  if (metodo === "binance") bloque = `🟡 *BINANCE PAY*\nMonto: ${r.usd.toFixed(2)} USDT\nUID destino: ${OTROS_PAGOS.binanceUID}\nID de orden: ${ref}`;
+  if (metodo === "paypal") bloque = `🅿️ *PAYPAL*\nMonto: $${montoPaypal(r.usd).toFixed(2)}\nCuenta: paypal.me/${OTROS_PAGOS.paypalUsuario}\nID / correo: ${ref}`;
   abrirWa(
 `Hola, ya realicé el pago de mi pedido ✅
 
@@ -699,20 +935,46 @@ ${r.lineas.join("\n")}
 💰 *Total:* Bs. ${fmtBs(r.bs)} (REF. $${r.usd.toFixed(2)})
 Tasa: ${fmtTasa(tasa)}
 
-📲 *PAGO MÓVIL*
-Pagué a: ${c.banco} (${c.codigo})
-Desde: ${banco}${tel ? "\nTeléfono: " + tel : ""}
-Referencia: ${ref}${nombre ? "\nNombre: " + nombre : ""}
+${bloque}${nombre ? "\nNombre: " + nombre : ""}
 
 📎 Adjunto la captura del pago.`);
 };
+
+/* ---------- Ventanas legales ---------- */
+function abrirLegal(id){
+  document.querySelectorAll(".legal").forEach(m => m.classList.toggle("abierto", m.id === id));
+  $("#legalVelo").classList.add("abierto"); document.body.style.overflow = "hidden";
+  const c = document.querySelector("#" + id + " .legal-cuerpo"); if (c) c.scrollTop = 0;
+}
+function cerrarLegal(){
+  document.querySelectorAll(".legal").forEach(m => m.classList.remove("abierto"));
+  $("#legalVelo").classList.remove("abierto"); document.body.style.overflow = "";
+  if (location.hash === "#terminos" || location.hash === "#politicas") history.replaceState(null, "", location.pathname + location.search);
+}
+document.querySelectorAll(".abrir-legal").forEach(a => a.onclick = e => { e.preventDefault(); abrirLegal(a.getAttribute("href").slice(1)); history.replaceState(null, "", a.getAttribute("href")); });
+document.querySelectorAll(".legal-cerrar").forEach(b => b.onclick = cerrarLegal);
+$("#legalVelo").onclick = cerrarLegal;
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarLegal(); });
+// Permite enlazar directo: .../#terminos o .../#politicas
+if (location.hash === "#terminos" || location.hash === "#politicas") abrirLegal(location.hash.slice(1));
 
 /* ---------- Varios ---------- */
 let tAviso;
 function avisar(t){ const a = $("#aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove("ver"), 1600); }
 
-$("#waContacto").href = `https://wa.me/${NEGOCIO.whatsapp}`;
-$("#waContacto").lastChild.textContent = " " + NEGOCIO.whatsappVisible;
+$("#waFlotante").href = `https://wa.me/${NEGOCIO.whatsapp}`;
+$("#pieCarrito").onclick = e => { e.preventDefault(); abrir(true); };
+$("#pieCategorias").innerHTML = categorias.map(c => `<li><button data-cat="${c}">${c}</button></li>`).join("");
+// Lleva al inicio del catálogo mostrando la categoría elegida ("Todos" = todo el catálogo)
+function irACatalogo(cat){
+  catActiva = cat; busqueda = ""; $("#buscar").value = "";
+  pintarChips(); pintar();
+  const barra = document.querySelector(".barra").offsetHeight;
+  const destino = document.querySelector(".zona-catalogo").getBoundingClientRect().top + window.scrollY - barra;
+  window.scrollTo({ top: Math.max(0, destino), behavior: "smooth" });
+}
+$("#pieCategorias").querySelectorAll("button").forEach(b => b.onclick = () => irACatalogo(b.dataset.cat));
+document.querySelectorAll(".ir-catalogo").forEach(a => a.onclick = e => { e.preventDefault(); irACatalogo("Todos"); });
 $("#anio").textContent = new Date().getFullYear();
 $("#fechaTasa").textContent = new Date().toLocaleDateString("es-VE", { day:"2-digit", month:"short" });
 

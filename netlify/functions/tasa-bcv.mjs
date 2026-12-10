@@ -37,14 +37,15 @@ export default async (req) => {
     try { html = await descargar(URL_BCV, false); }
     catch (e) { html = await descargar(URL_BCV, true); }
 
-    const m = html.match(/id="dolar"[\s\S]*?<strong>\s*([\d.,]+)\s*<\/strong>/);
+    const bloque = html.match(/id="dolar"[\s\S]*?<strong[^>]*>([\s\S]*?)<\/strong>/);
+    const m = bloque && bloque[1].replace(/<[^>]*>/g, "").match(/\d[\d.]*,\d+/);
     if (!m || depurar) {
       const i = html.indexOf("dolar");
-      if (depurar) return json({ largo: html.length, inicio: html.slice(0, 300), cerca: i >= 0 ? html.slice(i - 50, i + 400) : null, tasa: m && m[1] }, 200, "no-store");
+      if (depurar) return json({ largo: html.length, inicio: html.slice(0, 300), cerca: i >= 0 ? html.slice(i + 300, i + 900) : null, bloque: bloque && bloque[1], tasa: m && m[0] }, 200, "no-store");
       return json({ error: "No se encontró la tasa en bcv.org.ve" }, 502, "no-store");
     }
 
-    const tasa = parseFloat(m[1].replace(/\./g, "").replace(",", "."));
+    const tasa = parseFloat(m[0].replace(/\./g, "").replace(",", "."));
     if (!(tasa > 0)) return json({ error: "Tasa inválida" }, 502, "no-store");
 
     const f = html.match(/Fecha Valor:[\s\S]*?content="([^"]+)"/);

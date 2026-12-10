@@ -30,14 +30,19 @@ const json = (obj, status = 200, cache = "public, max-age=0, s-maxage=900") =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache },
   });
 
-export default async () => {
+export default async (req) => {
+  const depurar = new URL(req.url).searchParams.has("debug");
   try {
     let html;
     try { html = await descargar(URL_BCV, false); }
     catch (e) { html = await descargar(URL_BCV, true); }
 
     const m = html.match(/id="dolar"[\s\S]*?<strong>\s*([\d.,]+)\s*<\/strong>/);
-    if (!m) return json({ error: "No se encontró la tasa en bcv.org.ve" }, 502, "no-store");
+    if (!m || depurar) {
+      const i = html.indexOf("dolar");
+      if (depurar) return json({ largo: html.length, inicio: html.slice(0, 300), cerca: i >= 0 ? html.slice(i - 50, i + 400) : null, tasa: m && m[1] }, 200, "no-store");
+      return json({ error: "No se encontró la tasa en bcv.org.ve" }, 502, "no-store");
+    }
 
     const tasa = parseFloat(m[1].replace(/\./g, "").replace(",", "."));
     if (!(tasa > 0)) return json({ error: "Tasa inválida" }, 502, "no-store");

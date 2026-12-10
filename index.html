@@ -678,19 +678,29 @@ function mostrarTasa(texto, error){
   pintar(); pintarCarrito();
 }
 
+function mostrarFechaTasa(fecha){
+  const d = fecha ? new Date(fecha) : new Date();
+  const f = isNaN(d) ? new Date() : d;
+  $("#fechaTasa").textContent = f.toLocaleDateString("es-VE", { day:"2-digit", month:"short", timeZone:"America/Caracas" });
+}
+
 async function consultarTasa(){
+  // 1º la tasa publicada en bcv.org.ve (incluye la del día siguiente apenas el BCV la anuncia)
   const fuentes = [
-    ["https://ve.dolarapi.com/v1/dolares/oficial", d => d.promedio],
-    ["https://pydolarvenezuela-api.vercel.app/api/v1/dollar/unit/bcv", d => d.price],
+    ["/.netlify/functions/tasa-bcv", d => [d.tasa, d.fechaValor]],
+    ["https://ve.dolarapi.com/v1/dolares/oficial", d => [d.promedio, d.fechaActualizacion]],
+    ["https://pydolarvenezuela-api.vercel.app/api/v1/dollar/unit/bcv", d => [d.price, null]],
   ];
   for (const [url, sacar] of fuentes){
     try{
       const r = await fetch(url, { cache:"no-store" });
       if (!r.ok) continue;
-      const v = parseFloat(sacar(await r.json()));
+      const [valor, fecha] = sacar(await r.json());
+      const v = parseFloat(valor);
       if (v > 0){
-        tasa = v; guardar("ss_tasa", v);
-        return mostrarTasa("Actualizada automáticamente");
+        tasa = v; guardar("ss_tasa", v); guardar("ss_tasa_fecha", fecha || "");
+        mostrarFechaTasa(fecha);
+        return mostrarTasa("Actualizada automáticamente con el BCV");
       }
     }catch(e){}
   }
@@ -976,7 +986,7 @@ function irACatalogo(cat){
 $("#pieCategorias").querySelectorAll("button").forEach(b => b.onclick = () => irACatalogo(b.dataset.cat));
 document.querySelectorAll(".ir-catalogo").forEach(a => a.onclick = e => { e.preventDefault(); irACatalogo("Todos"); });
 $("#anio").textContent = new Date().getFullYear();
-$("#fechaTasa").textContent = new Date().toLocaleDateString("es-VE", { day:"2-digit", month:"short" });
+mostrarFechaTasa(leer("ss_tasa_fecha", ""));
 
 pintarChips();
 mostrarTasa("Consultando tasa...");
